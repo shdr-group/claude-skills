@@ -1,0 +1,43 @@
+{
+ "sarlavha": "Do'kondan buyurtma yo'li",
+ "izoh": "Mijoz saytda buyurtma beradi, to'lov o'tsa omborchi yig'adi, kuryer olib boradi. To'lov o'tmasa buyurtma bekor bo'ladi.",
+ "sana": "15.11.2026",
+ "fayl": "buyurtma-yoli",
+ "imzo": "Namuna do'kon",
+ "tugunlar": [
+  {"id": "mijoz", "nom": "Mijoz", "qisqa": "telefon yoki kompyuter", "tur": "odam", "ustun": 0, "qator": 1},
+  {"id": "sayt", "nom": "Do'kon sayti", "qisqa": "katalog va savat", "tur": "sayt", "ustun": 1, "qator": 1, "tafsilot": ["Mijoz tovarni savatga soladi va manzilini yozadi", "Buyurtmaga raqam beriladi"]},
+  {"id": "tolov", "nom": "To'lov tizimi", "qisqa": "karta orqali to'lov", "tur": "tashqi", "ustun": 2, "qator": 0, "tafsilot": ["Bizniki emas: bank yoki to'lov xizmati", "Karta ma'lumoti bizga kelmaydi"]},
+  {"id": "tekshir", "nom": "To'lov o'tdimi?", "qisqa": "avtomatik tekshiruv", "tur": "qaror", "ustun": 2, "qator": 1},
+  {"id": "baza", "nom": "Buyurtmalar bazasi", "qisqa": "hamma buyurtma shu yerda", "tur": "baza", "ustun": 1, "qator": 2, "tafsilot": ["Har kecha zaxira nusxa olinadi"]},
+  {"id": "rad", "nom": "Buyurtma bekor", "qisqa": "mijozga xabar boradi", "tur": "xabar", "ustun": 2, "qator": 2},
+  {"id": "ombor", "nom": "Omborchi", "qisqa": "tovarni yig'adi", "tur": "odam", "ustun": 3, "qator": 1, "tafsilot": ["Ro'yxatni ekranda ko'radi", "Yig'ib bo'lgach «tayyor» tugmasini bosadi"]},
+  {"id": "kuryer", "nom": "Kuryer", "qisqa": "manzilga olib boradi", "tur": "odam", "ustun": 4, "qator": 1},
+  {"id": "sms", "nom": "SMS xabar", "qisqa": "«buyurtmangiz yetdi»", "tur": "xabar", "ustun": 4, "qator": 0}
+ ],
+ "guruhlar": [
+  {"nom": "Bizning do'kon", "ichida": ["sayt", "tekshir", "baza", "rad", "ombor"]}
+ ],
+ "boglanishlar": [
+  {"dan": "mijoz", "ga": "sayt", "yozuv": "buyurtma", "tur": "asosiy"},
+  {"dan": "sayt", "ga": "tekshir", "tur": "asosiy"},
+  {"dan": "tolov", "ga": "tekshir", "yozuv": "javob"},
+  {"dan": "sayt", "ga": "baza", "yozuv": "yozadi"},
+  {"dan": "tekshir", "ga": "ombor", "yozuv": "ha", "tur": "asosiy"},
+  {"dan": "tekshir", "ga": "rad", "yozuv": "yo'q", "tur": "xavf"},
+  {"dan": "ombor", "ga": "kuryer", "yozuv": "yig'ildi", "tur": "asosiy"},
+  {"dan": "kuryer", "ga": "sms", "yozuv": "yetkazdi"}
+ ],
+ "qadamlar": [
+  {"matn": "Mijoz saytda tovarni tanlab, buyurtma beradi.", "tugunlar": ["mijoz", "sayt"]},
+  {"matn": "Sayt buyurtmani bazaga yozadi va to'lov natijasini kutadi.", "tugunlar": ["sayt", "baza", "tolov", "tekshir"]},
+  {"matn": "To'lov o'tmasa — buyurtma bekor bo'ladi va mijozga aytiladi.", "tugunlar": ["tekshir", "rad"]},
+  {"matn": "To'lov o'tsa — omborchi tovarni yig'adi.", "tugunlar": ["tekshir", "ombor"]},
+  {"matn": "Kuryer olib boradi, mijozga SMS boradi.", "tugunlar": ["ombor", "kuryer", "sms"]}
+ ],
+ "kartalar": [
+  {"sarlavha": "Pul", "rang": "yashil", "qatorlar": ["To'lov o'tmaguncha tovar ombordan chiqmaydi", "Karta ma'lumoti faqat to'lov tizimida"]},
+  {"sarlavha": "Xato bo'lsa", "rang": "sariq", "qatorlar": ["Bekor bo'lgan buyurtma bazada qoladi", "Mijoz qayta buyurtma bera oladi"]},
+  {"sarlavha": "Ko'rsatilmagan", "rang": "kulrang", "qatorlar": ["Qaytarish va almashtirish", "Do'kondan o'zi olib ketish"]}
+ ]
+}

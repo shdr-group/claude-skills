@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<!-- QOLLANMA QOLIPI. Uslub (style) ga tegilmaydi. Faqat body ichidagi bloklar mazmuni almashtiriladi;
+     keraksiz blok butunlay olib tashlanadi, kerakli blok nusxalanadi. Har blok tepasida izoh bor. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:"Segoe UI",Arial,sans-serif;color:#1f2430;width:1000px;padding:24px;font-size:19px;line-height:1.45}
+b{font-weight:700}
+.red{color:#d93636;font-weight:700}.grn{color:#14803f;font-weight:700}.blu{color:#dc2a44;font-weight:700}
+/* sarlavha */
+.head{display:flex;gap:14px;align-items:stretch}
+.logo{display:flex;align-items:center;padding:0 18px 0 4px;border-right:6px solid #1f2430}
+.logo span{background:#1f2430;color:#fff;border-radius:10px;padding:2px 12px;font-weight:800;font-size:30px}
+.title{flex:1;background:linear-gradient(135deg,#ee4a5d,#c8102e);color:#fff;border-radius:16px;padding:16px 26px}
+.title h1{font-size:31px;font-weight:800;line-height:1.2}
+.title p{font-size:18px;opacity:.85;margin-top:4px}
+/* bo'lim */
+.sec{margin-top:16px;border:2px solid #e6ddd8;border-radius:16px;padding:20px 24px 22px}
+.sec>h2{display:flex;align-items:center;gap:14px;font-size:25px;margin-bottom:14px}
+.num{flex:none;width:42px;height:42px;border-radius:50%;color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;background:#dc2a44}
+.n2,.n3,.n4,.n5,.n6{background:#dc2a44}
+.note{margin-top:12px;font-size:16.500px;color:#5c5f6a}
+.warn{margin-top:14px;background:#fff3df;border-radius:12px;padding:12px 18px;font-size:18px}
+ul{padding-left:22px}li{margin:4px 0}
+/* 1: nima + qachon foydali */
+.split{display:grid;grid-template-columns:1.150fr 1fr;gap:20px;align-items:start}
+.side{background:#f5f1ee;border-radius:14px;padding:14px 18px;font-size:18px}
+.side b{display:block;margin-bottom:4px}
+/* 2: ekran maketi + raqamli izoh */
+.mock{background:#faf8f6;border:3px solid #cfc6c0;border-radius:12px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:16px}
+.f label{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:5px}
+.f .inp{background:#fff;border:2px solid #cfc6c0;border-radius:7px;padding:6px 10px;min-height:36px}
+.f .inp.ph{color:#a9a4a0}.f.wide{grid-column:1/3}
+.btn{display:inline-block;background:#dc2a44;color:#fff;font-weight:700;border-radius:7px;padding:7px 16px}
+.m{flex:none;width:26px;height:26px;border-radius:50%;background:#dc2a44;color:#fff;font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.legend div{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;font-size:18px}
+.legend .m{width:32px;height:32px;font-size:17px;margin-top:1px}
+/* 3a: qadamlar chizig'i */
+.line{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-top:6px}
+.line.k3{grid-template-columns:repeat(3,1fr)}.line.k5{grid-template-columns:repeat(5,1fr)}
+.line:before{content:"";position:absolute;left:11%;right:6%;top:33px;height:5px;background:#dc2a44;border-radius:3px}
+.line:after{content:"";position:absolute;right:5%;top:21px;border:14px solid transparent;border-left:20px solid #dc2a44}
+.st{text-align:center;position:relative;z-index:1;padding:0 8px}
+.dot{width:70px;height:70px;border-radius:50%;background:#fff;border:5px solid #dc2a44;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#dc2a44}
+.st.end .dot{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.st.stop .dot{background:#d93636;border-color:#d93636;color:#fff}
+.st b{display:block;font-size:19px}
+.date{display:inline-block;margin-top:8px;background:#f5f1ee;border-radius:9px;padding:4px 12px;font-weight:800;font-size:18px}
+.st.end .date{background:#dff5e7;color:#14703b}.st.stop .date{background:#fdecec;color:#a51c1c}
+.st small{display:block;margin-top:6px;font-size:16px;color:#5c5f6a;line-height:1.35}
+/* 3b: rangli oraliqlar */
+.bands{display:flex;gap:6px}
+.bd{flex:1;border-radius:10px;padding:10px 4px;text-align:center;font-weight:800;font-size:17px;line-height:1.3}
+.bd small{display:block;font-weight:600;font-size:14px}
+.r1{background:#c62828;color:#fff}.r2{background:#ef5350;color:#fff}.r3{background:#fb8c3c}.r4{background:#fbc02d}.r5{background:#ffe082}.r6{background:#fff3c4}
+.now{background:#1f2430;color:#fff}.g1{background:#a5d6a7}.g2{background:#43a047;color:#fff}
+.sides{display:flex;justify-content:space-between;margin-top:8px;font-weight:800;font-size:17px}
+/* 4: jadval */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border:1.500px solid #d8cfc9;padding:6px 8px;text-align:right;white-space:nowrap}
+th{background:#f5f1ee;text-align:center}td:first-child,th:first-child{text-align:left}
+tr.sum td{background:#ebe5e0;font-weight:700}
+td.hi{background:#fff3c4;font-weight:800}
+/* hisob qutilari */
+.calc{display:flex;align-items:stretch;gap:10px}
+.c{flex:1;border-radius:14px;padding:14px 8px;text-align:center;font-size:17px;line-height:1.3}
+.c b{display:block;font-size:28px;font-weight:800;margin:4px 0}
+.c1{background:#f5f1ee}.c2{background:#fdecec;color:#a51c1c}.c3{background:#fff3df;color:#8a5200}.c4{background:#dff5e7;color:#14703b;border:3px solid #1f9d55}
+.op{align-self:center;font-size:34px;font-weight:800;color:#1f2430}
+/* formula qutilari */
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.fm{border-radius:14px;padding:14px 18px;text-align:center;font-size:17px;color:#5c5f6a}
+.fm b{display:block;font-size:22px;font-weight:800;margin-bottom:4px}
+.fb{background:#f5f1ee}.fb b{color:#dc2a44}.fr{background:#fdecec}.fr b{color:#d93636}.fg{background:#dff5e7}.fg b{color:#14703b}
+/* ikki holat */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.card{border-radius:16px;overflow:hidden;border:2px solid}
+.card h3{color:#fff;font-size:21px;padding:12px 20px}
+.card .in{padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.ic{flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.yani{margin:0 20px 18px;border-radius:12px;padding:11px 16px;font-size:18px;line-height:1.4}
+.yani b{display:block}
+.good{border-color:#1f9d55}.good h3{background:#1f9d55}.good .ic{background:#1f9d55}.good .yani{background:#dff5e7}.good .yani b{color:#14703b}
+.bad{border-color:#d93636}.bad h3{background:#1f2430}.bad .ic{background:#d93636}.bad .yani{background:#fdecec}.bad .yani b{color:#a51c1c}
+/* 6: maslahatlar */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tip{border:2px solid #e6ddd8;border-radius:12px;padding:12px 14px;font-size:17px}
+.tip b{display:block;font-size:19px;margin-bottom:3px}
+/* xulosa */
+.sumbox{margin-top:16px;background:#fdeaed;border-radius:16px;padding:20px 24px;display:flex;gap:20px;align-items:center}
+.sumbox .l{flex:1;font-size:20px}
+.sumbox h2{font-size:27px;color:#1f2430;margin-bottom:4px}
+.sumbox .r{width:280px;border-left:3px solid #1f2430;padding-left:20px;display:flex;gap:12px;align-items:center}
+.foot{margin-top:12px;text-align:center;font-size:15px;color:#7a7d88}
+</style></head><body>
+
+<!-- SARLAVHA: mavzu savol yoki «... — qo'llanma» ko'rinishida; ostida bir qatorda nima haqida ekani -->
+<div class="head">
+  <!-- LOGOTIP (ixtiyoriy): kerak bo'lsa izohdan chiqarib, BREND o'rniga qisqa nom yozing -->
+  <!-- <div class="logo"><span>BREND</span></div> -->
+  <div class="title"><h1>«Qarzlar» hisoboti — qo'llanma</h1><p>Kim qancha qarz va necha kun kechikkanini bir jadvalda ko'rish</p></div>
+</div>
+
+<!-- 1-BLOK: bu nima + qachon kerak bo'ladi (har qo'llanmada bo'ladi) -->
+<div class="sec">
+  <h2><span class="num">1</span>Bu nimani ko'rsatadi?</h2>
+  <div class="split">
+    <div>Har bir mijozning qarzi ikki qismga ajratiladi:
+      <ul>
+        <li><span class="red">Muddati o'tgan</span> — to'lov kuni o'tib ketgan, pul hali kelmagan.</li>
+        <li><span class="grn">Muddati o'tmagan</span> — to'lov kuni hali kelmagan.</li>
+      </ul>
+    </div>
+    <div class="side"><b>Qachon kerak bo'ladi?</b>• Kimdan birinchi pul so'rashni bilish uchun.<br>• Yaqin kunlarda qancha pul kelishini rejalash uchun.</div>
+  </div>
+</div>
+
+<!-- 2-BLOK: ekran maketi (chapda) + raqamli izohlar (o'ngda). Dastur yoki sayt oynasini tushuntirishda.
+     Maketdagi nomlar ekrandagi bilan aynan bir xil yoziladi. Ko'pi bilan 8 ta raqam. -->
+<div class="sec">
+  <h2><span class="num n2">2</span>Qanday sozlanadi?</h2>
+  <div class="split">
+    <div class="mock">
+      <div class="f"><label><span class="m">1</span>Filial</label><div class="inp">Markaziy</div></div>
+      <div class="f"><label><span class="m">2</span>Mijoz</label><div class="inp ph">(bo'sh = hammasi)</div></div>
+      <div class="f wide"><label><span class="m">3</span>Sana</label><div class="inp">24.11.2026</div></div>
+      <div class="f"><label><span class="m">4</span></label><span class="btn">Ko'rsatish</span></div>
+    </div>
+    <div class="legend">
+      <div><span class="m">1</span><span><b>Filial</b> — qaysi filial mijozlari chiqadi.</span></div>
+      <div><span class="m">2</span><span><b>Mijoz</b> — bo'sh qolsa, hamma mijoz chiqadi.</span></div>
+      <div><span class="m">3</span><span><b>Sana</b> — qarz shu kun holatiga hisoblanadi.</span></div>
+      <div><span class="m">4</span><span><b>Ko'rsatish</b> — hisobot tuziladi.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3a-BLOK: qadamlar chizig'i (sanali misol). 3–5 qadam: class="line k3" / "line" (4) / "line k5".
+     Oxirgi qadam: "st end" (yashil, yaxshi natija) yoki "st stop" (qizil, taqiq). -->
+<div class="sec">
+  <h2><span class="num n3">3</span>Misol: bitta qarzning yo'li</h2>
+  <div class="line">
+    <div class="st"><div class="dot">1</div><b>Tovar berildi</b><span class="date">01.11.2026</span><small>Qarz yozildi</small></div>
+    <div class="st"><div class="dot">2</div><b>To'lov kuni</b><span class="date">15.11.2026</span><small>Kelishilgan muddat</small></div>
+    <div class="st"><div class="dot">3</div><b>Bugun</b><span class="date">24.11.2026</span><small>Pul hali kelmagan</small></div>
+    <div class="st stop"><div class="dot">!</div><b>9 kun kechikdi</b><span class="date">8–15 kun guruhi</span><small>Qo'ng'iroq qilish kerak</small></div>
+  </div>
+  <div class="note">Sanalar misol uchun.</div>
+</div>
+
+<!-- 3b-BLOK: rangli oraliqlar (muddat, daraja, guruhlar). Qizil — yomon, yashil — yaxshi, qora — bugun. -->
+<div class="sec">
+  <h2><span class="num n3">3</span>Kun oraliqlari</h2>
+  <div class="bands">
+    <div class="bd r1">61+ kun<small>24.09 dan oldin</small></div>
+    <div class="bd r3">31–60 kun<small>25.09 – 24.10</small></div>
+    <div class="bd r4">16–30 kun<small>25.10 – 08.11</small></div>
+    <div class="bd r5">8–15 kun<small>09.11 – 16.11</small></div>
+    <div class="bd r6">7 kungacha<small>17.11 – 24.11</small></div>
+    <div class="bd now">BUGUN<small>24.11.2026</small></div>
+    <div class="bd g1">7 kungacha<small>25.11 – 01.12</small></div>
+    <div class="bd g2">8–15 kun<small>02.12 – 08.12</small></div>
+  </div>
+  <div class="sides"><span class="red">◀ MUDDATI O'TGAN</span><span class="grn">MUDDATI O'TMAGAN ▶</span></div>
+</div>
+
+<!-- 4-BLOK: namuna jadval + hisob qutilari + formula qutilari.
+     Jadval ko'pi bilan 6 ustun va 5 qator; misolda o'qiladigan katak class="hi" bilan sariq qilinadi. -->
+<div class="sec">
+  <h2><span class="num n4">4</span>Jadval qanday o'qiladi?</h2>
+  <table>
+    <tr><th>Mijoz</th><th>Umumiy qarz</th><th>Muddati o'tgan</th><th>31–60 kun</th><th>8–15 kun</th><th>Muddati o'tmagan</th></tr>
+    <tr class="sum"><td>Markaziy filial</td><td>6 050 $</td><td>4 450 $</td><td>1 000 $</td><td>3 450 $</td><td>1 600 $</td></tr>
+    <tr><td>Birinchi mijoz</td><td>1 250 $</td><td>1 250 $</td><td>300 $</td><td>950 $</td><td></td></tr>
+    <tr><td>Ikkinchi mijoz</td><td class="hi">4 800 $</td><td class="hi">3 200 $</td><td>700 $</td><td>2 500 $</td><td class="hi">1 600 $</td></tr>
+  </table>
+  <div class="calc" style="margin-top:16px">
+    <div class="c c1">Umumiy qarz<b>4 800 $</b>ikkinchi mijoz</div><div class="op">−</div>
+    <div class="c c2">Muddati o'tgan<b>3 200 $</b>hozir so'raladi</div><div class="op">=</div>
+    <div class="c c4">Muddati o'tmagan<b>1 600 $</b>hali kutiladi</div>
+  </div>
+  <div class="forms">
+    <div class="fm fb"><b>Umumiy = o'tgan + o'tmagan</b>4 800 $ = 3 200 $ + 1 600 $</div>
+    <div class="fm fr"><b>O'tgan = rangli guruhlar yig'indisi</b>3 200 $ = 700 $ + 2 500 $</div>
+  </div>
+  <div class="warn"><b>So'm va dollar aralashtirilmaydi.</b> Har biri o'z ustunida turadi.</div>
+  <div class="note">Ism va summalar namuna uchun.</div>
+</div>
+
+<!-- IKKI HOLAT: «bunday bo'lsa / unday bo'lsa», «kimga mumkin / kimga mumkin emas». Har birida «Ya'ni:» izohi. -->
+<div class="two">
+  <div class="card good">
+    <h3>1. Muddati o'tmagan qarz</h3>
+    <div class="in"><div class="ic">✓</div><div>To'lov kuni hali kelmagan. Mijozni <span class="grn">bezovta qilmaymiz</span>.</div></div>
+    <div class="yani"><b>Ya'ni:</b>Bu pul reja bo'yicha keladi.</div>
+  </div>
+  <div class="card bad">
+    <h3>2. Muddati o'tgan qarz</h3>
+    <div class="in"><div class="ic">✕</div><div>To'lov kuni o'tgan. Mijozga <span class="red">bugun qo'ng'iroq</span> qilinadi.</div></div>
+    <div class="yani"><b>Ya'ni:</b>Qancha kechiksa, undirish shuncha qiyin.</div>
+  </div>
+</div>
+
+<!-- MASLAHATLAR: 3 ta qisqa karta (ixtiyoriy) -->
+<div class="sec">
+  <h2><span class="num n6">5</span>Foydali maslahatlar</h2>
+  <div class="tips">
+    <div class="tip"><b>🎯 Avval qizili</b>Eng eski qarzdan boshlang.</div>
+    <div class="tip"><b>📞 Qo'ng'iroq ro'yxati</b>Telefon ustuni bilan birga chiqaring.</div>
+    <div class="tip"><b>📅 Har dushanba</b>Haftada bir marta qarab chiqing.</div>
+  </div>
+</div>
+
+<!-- XULOSA: chapda 1–2 gap, o'ngda bitta amal («nima qilamiz») — har qo'llanmada bo'ladi -->
+<div class="sumbox">
+  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#1f2430" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/></svg>
+  <div class="l"><h2>Xulosa:</h2>Qizil ustunlar — bugun so'raladigan pul. Yashil ustunlar — kutilayotgan pul.</div>
+  <div class="r"><div class="ic" style="background:#1f2430">!</div><div>Har dushanba qizil ustunlardan boshlaymiz.</div></div>
+</div>
+
+<div class="foot">24.11.2026 · Ism va summalar namuna uchun olingan</div>
+</body></html>

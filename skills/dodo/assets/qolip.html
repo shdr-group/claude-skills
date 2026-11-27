@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Marja nima</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap">
+<style>
+/* Bu sahifa RASMGA olinadi (scripts/rasm.py): eni 1000px, oq qog'oz, bitta ustun. */
+:root {
+  --bg: #ffffff;
+  --ink: #1c2540;
+  --muted: #55607a;
+  --blue: #1f6fe0;
+  --red: #e0393b;
+  --green: #1a9a57;
+  --yellow: #f2bf00;
+  --orange: #ef7d12;
+  --purple: #8548d4;
+  --pink: #e0469a;
+  --teal: #0f9aa8;
+  --hl: #ffe45c;
+  --note: #fff2a0;
+  --hand: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+  --body: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); }
+body { width: 1000px; color: var(--ink); font-family: var(--body); font-size: 23px; line-height: 1.45; }
+.page { padding: 36px 44px 44px; display: flex; flex-direction: column; gap: 24px; }
+.q { margin: 0; font-family: var(--hand); font-size: 30px; font-weight: 700; color: var(--red); transform: rotate(-2deg); transform-origin: left center; }
+h1 { margin: 0; font-family: var(--hand); font-weight: 700; font-size: 76px; line-height: 1; }
+.answer { margin: 0; font-size: 32px; line-height: 1.35; }
+.answer mark, .hl { background: linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 92%, transparent 92%); color: inherit; padding: 0 3px; }
+.pic svg { display: block; width: 100%; height: auto; }
+.cap { margin: 2px 0 0; font-size: 20px; color: var(--muted); }
+h2 { margin: 0 0 6px; font-family: var(--hand); font-weight: 700; font-size: 40px; line-height: 1.1; }
+p { margin: 0; }
+.note { align-self: flex-start; max-width: 860px; background: var(--note); padding: 18px 24px 22px; transform: rotate(-1.2deg); box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.16); }
+.remember { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.remember li { display: flex; gap: 14px; align-items: flex-start; }
+.remember .n { flex: none; width: 42px; height: 42px; border: 3px solid var(--ink); border-radius: 50% 46% 52% 48%; font-family: var(--hand); font-size: 30px; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.remember li:nth-child(1) .n { border-color: var(--blue); color: var(--blue); }
+.remember li:nth-child(2) .n { border-color: var(--orange); color: var(--orange); }
+.remember li:nth-child(3) .n { border-color: var(--green); color: var(--green); }
+.fine { font-size: 20px; color: var(--muted); border-top: 2px dashed var(--muted); padding-top: 12px; }
+.s-title { font-family: var(--hand); font-weight: 700; font-size: 30px; fill: var(--ink); }
+.s-big { font-family: var(--hand); font-weight: 700; font-size: 54px; fill: var(--ink); }
+.s-small { font-family: var(--body); font-size: 19px; fill: var(--muted); }
+.s-text { font-family: var(--hand); font-weight: 700; fill: var(--ink); }
+.c-blue { fill: var(--blue); } .c-red { fill: var(--red); } .c-green { fill: var(--green); } .c-yellow { fill: var(--yellow); }
+.c-orange { fill: var(--orange); } .c-purple { fill: var(--purple); } .c-pink { fill: var(--pink); } .c-teal { fill: var(--teal); } .c-ink { fill: var(--ink); }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="q">Savol:</p>
+  <h1>Marja nima?</h1>
+
+  <p class="answer">Marja — sotgan pulingizning <mark>qancha qismi o'zingizda foyda bo'lib qolishi</mark>.</p>
+
+  <div class="pic">
+    <svg id="scene"></svg>
+    <p class="cap">Chizmadagi sonlar — misol uchun.</p>
+  </div>
+
+  <section class="note">
+    <h2>Hayotdan misol</h2>
+    <p>Bozordan olmani 8 ming so'mga olib, 10 ming so'mga sotdingiz. Qo'lingizda 2 ming so'm qoldi. O'n mingning ikki mingi — bu 20%. Marja shu.</p>
+  </section>
+
+  <section>
+    <h2><span class="hl">Eslab qoling</span></h2>
+    <ul class="remember">
+      <li><span class="n">1</span><span>Marja foizda aytiladi: 100 $ savdodan qancha foyda qolgani.</span></li>
+      <li><span class="n">2</span><span>Savdo katta bo'lsa ham marja past bo'lishi mumkin — ko'p sotib, kam qoladi.</span></li>
+      <li><span class="n">3</span><span>Marja past bo'lsa, yo narx arzon qo'yilgan, yo tovar qimmatga olingan.</span></li>
+    </ul>
+  </section>
+
+  <p class="fine">Aniqroq aytganda: bu yerda faqat tovar narxi ayirilgan. Ijara, oylik, yo'l xarajati chiqarilsa, qolgani sof foyda bo'ladi — u bundan kam.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function () {
+  /* ==== SKILL: har savolda faqat shu SCENE almashtiriladi ====
+     w, h — chizma maydoni (eni 900 atrofida). Ranglar: blue red green yellow orange purple pink teal ink.
+     node  {t:"node", shape, x,y,w,h, c, title, big, small, fill}
+           shape: rect | ellipse | diamond | hex | tag | cloud     (x,y — chap yuqori burchak)
+           fill (ixtiyoriy): hachure | cross-hatch | zigzag | solid
+     text  {t:"text", x,y, s, size, c, anchor}            qo'lyozma yozuv (anchor: start|middle|end)
+     arrow {t:"arrow", from:[x,y], to:[x,y], bend, c}     egri strelka (bend: egilish, 0 = to'g'ri)
+     under {t:"under", x,y,w, c}                          so'z ostiga to'lqinli chiziq
+     star  {t:"star", x,y,r, c}                           yulduzcha (bezak, ko'pi bilan 2 ta)
+  */
+  var SCENE = { w: 900, h: 470, items: [
+    { t: "node", shape: "rect", x: 16, y: 50, w: 230, h: 180, c: "blue", title: "Sotdingiz", big: "100 $", small: "mijoz bergan pul" },
+    { t: "text", x: 280, y: 165, s: "−", size: 70, c: "ink", anchor: "middle" },
+    { t: "node", shape: "hex", x: 312, y: 50, w: 270, h: 180, c: "orange", title: "Tovarning o'zi", big: "80 $", small: "siz to'lagan narx" },
+    { t: "text", x: 614, y: 165, s: "=", size: 70, c: "ink", anchor: "middle" },
+    { t: "node", shape: "ellipse", x: 644, y: 40, w: 244, h: 200, c: "green", title: "Sizda qoldi", big: "20 $", small: "bu — foyda" },
+    { t: "star", x: 866, y: 40, r: 20, c: "yellow" },
+    { t: "arrow", from: [766, 246], to: [752, 296], bend: 0, c: "red" },
+    { t: "node", shape: "cloud", x: 600, y: 286, w: 290, h: 176, c: "purple", title: "marja", big: "20%" },
+    { t: "text", x: 30, y: 372, s: "100 $ dan 20 $ qoldi", size: 44, c: "red", anchor: "start" },
+    { t: "under", x: 30, y: 388, w: 330, c: "yellow" },
+    { t: "arrow", from: [380, 360], to: [596, 372], bend: -24, c: "red" }
+  ] };
+  /* ==== SKILL: almashtiriladigan qism tugadi ==== */
+
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("scene");
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim() || "#000"; }
+  function el(name, attrs, text) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    svg.appendChild(n);
+    return n;
+  }
+  function label(x, y, s, cls, anchor, size) {
+    var a = { x: x, y: y, "class": cls, "text-anchor": anchor || "middle" };
+    if (size) a["font-size"] = size;
+    el("text", a, s);
+  }
+  function starPoints(x, y, r) {
+    var pts = [];
+    for (var i = 0; i < 10; i++) {
+      var rr = i % 2 ? r * 0.45 : r, a = -Math.PI / 2 + (i * Math.PI) / 5;
+      pts.push([x + rr * Math.cos(a), y + rr * Math.sin(a)]);
+    }
+    return pts;
+  }
+  var SHAPE = {
+    rect: { fill: "hachure", pad: 0.86 }, ellipse: { fill: "cross-hatch", pad: 0.62 }, diamond: { fill: "zigzag", pad: 0.54 },
+    hex: { fill: "hachure", pad: 0.68 }, tag: { fill: "cross-hatch", pad: 0.7 }, cloud: { fill: "zigzag", pad: 0.5 }
+  };
+  function drawNode(rc, it, i, ink, bg) {
+    var x = it.x, y = it.y, w = it.w, h = it.h, cx = x + w / 2, cy = y + h / 2, shape = SHAPE[it.shape] ? it.shape : "rect";
+    var col = css(it.c || "blue");
+    var o = { seed: i + 7, roughness: 1.8, bowing: 1.5, stroke: ink, strokeWidth: 3, fill: col, fillStyle: it.fill || SHAPE[shape].fill, fillWeight: 2.4, hachureGap: 9, hachureAngle: -41 + (i % 4) * 24 };
+    var pts = null, d = null;
+    if (shape === "diamond") pts = [[cx, y], [x + w, cy], [cx, y + h], [x, cy]];
+    if (shape === "hex") pts = [[x + w * 0.2, y], [x + w * 0.8, y], [x + w, cy], [x + w * 0.8, y + h], [x + w * 0.2, y + h], [x, cy]];
+    if (shape === "tag") pts = [[x, y], [x + w * 0.8, y], [x + w, cy], [x + w * 0.8, y + h], [x, y + h]];
+    if (shape === "cloud") {
+      var X = function (k) { return (x + w * k).toFixed(1); }, Y = function (k) { return (y + h * k).toFixed(1); };
+      d = "M" + X(0.2) + " " + Y(0.86) + " C" + X(-0.04) + " " + Y(0.86) + " " + X(-0.02) + " " + Y(0.38) + " " + X(0.2) + " " + Y(0.42) +
+        " C" + X(0.2) + " " + Y(0.04) + " " + X(0.56) + " " + Y(0) + " " + X(0.62) + " " + Y(0.3) +
+        " C" + X(0.84) + " " + Y(0.14) + " " + X(1.04) + " " + Y(0.46) + " " + X(0.86) + " " + Y(0.62) +
+        " C" + X(1.02) + " " + Y(0.84) + " " + X(0.84) + " " + Y(0.98) + " " + X(0.7) + " " + Y(0.86) + " Z";
+    }
+    if (rc) {
+      var node = shape === "rect" ? rc.rectangle(x, y, w, h, o) : shape === "ellipse" ? rc.ellipse(cx, cy, w, h, o) : d ? rc.path(d, o) : rc.polygon(pts, o);
+      svg.appendChild(node);
+    } else el("rect", { x: x, y: y, width: w, height: h, rx: 12, fill: "none", stroke: col, "stroke-width": 5 });
+    var lines = (it.title ? 1 : 0) + (it.big ? 1.5 : 0) + (it.small ? 0.8 : 0);
+    var pw = w * SHAPE[shape].pad, ph = Math.min(h * (shape === "diamond" ? 0.5 : shape === "cloud" ? 0.7 : 0.8), lines * 40 + 22), ty = shape === "cloud" ? cy + h * 0.05 : cy;
+    el("rect", { x: cx - pw / 2, y: ty - ph / 2, width: pw, height: ph, rx: 16, fill: bg, opacity: 0.9, stroke: "none" });
+    var top = ty - ph / 2 + 11;
+    if (it.title) { label(cx, top + 28, it.title, "s-title"); top += 38; }
+    if (it.big) { label(cx, top + 46, it.big, "s-big"); top += 56; }
+    if (it.small) label(cx, top + 24, it.small, "s-small");
+  }
+  function draw() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute("viewBox", "0 0 " + SCENE.w + " " + SCENE.h);
+    var rc = window.rough ? window.rough.svg(svg) : null, ink = css("ink"), bg = css("bg");
+    SCENE.items.forEach(function (it, i) {
+      var col = css(it.c || "ink"), seed = i + 7;
+      if (it.t === "node" || it.t === "box") drawNode(rc, it, i, ink, bg);
+      else if (it.t === "text") label(it.x, it.y, it.s, "s-text c-" + (it.c || "ink"), it.anchor || "start", it.size || 32);
+      else if (it.t === "arrow") {
+        var x1 = it.from[0], y1 = it.from[1], x2 = it.to[0], y2 = it.to[1], b = it.bend || 0;
+        var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy) || 1;
+        var mx = (x1 + x2) / 2 - (dy / len) * b, my = (y1 + y2) / 2 + (dx / len) * b;
+        var d = "M" + x1 + " " + y1 + " Q" + mx + " " + my + " " + x2 + " " + y2;
+        var ang = Math.atan2(y2 - my, x2 - mx), hd = 22;
+        var head = "M" + (x2 - hd * Math.cos(ang - 0.5)) + " " + (y2 - hd * Math.sin(ang - 0.5)) + " L" + x2 + " " + y2 + " L" + (x2 - hd * Math.cos(ang + 0.5)) + " " + (y2 - hd * Math.sin(ang + 0.5));
+        if (rc) {
+          svg.appendChild(rc.path(d, { seed: seed, roughness: 1.4, stroke: col, strokeWidth: 4, fill: "none" }));
+          svg.appendChild(rc.path(head, { seed: seed + 1, roughness: 1, stroke: col, strokeWidth: 4, fill: "none" }));
+        } else {
+          el("path", { d: d, fill: "none", stroke: col, "stroke-width": 4, "stroke-linecap": "round" });
+          el("path", { d: head, fill: "none", stroke: col, "stroke-width": 4, "stroke-linecap": "round" });
+        }
+      } else if (it.t === "under") {
+        var ud = "M" + it.x + " " + it.y, steps = Math.max(4, Math.round(it.w / 40));
+        for (var s = 1; s <= steps; s++) ud += " Q" + (it.x + (s - 0.5) * (it.w / steps)) + " " + (it.y + (s % 2 ? 9 : -9)) + " " + (it.x + s * (it.w / steps)) + " " + it.y;
+        if (rc) svg.appendChild(rc.path(ud, { seed: seed, roughness: 1.2, stroke: col, strokeWidth: 5, fill: "none" }));
+        else el("path", { d: ud, fill: "none", stroke: col, "stroke-width": 5, "stroke-linecap": "round" });
+      } else if (it.t === "star") {
+        var pts = starPoints(it.x, it.y, it.r);
+        if (rc) svg.appendChild(rc.polygon(pts, { seed: seed, roughness: 1.3, stroke: ink, strokeWidth: 2.5, fill: col, fillStyle: "solid" }));
+        else el("polygon", { points: pts.map(function (p) { return p.join(","); }).join(" "), fill: col, stroke: ink, "stroke-width": 2 });
+      }
+    });
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
