@@ -1,32 +1,34 @@
-# Claude skill'lari — o'zbek tilida
+# Claude skills in Uzbek
 
-[Claude Code](https://claude.com/claude-code) uchun uchta tayyor skill. Ular murakkab narsani **rasm qilib tushuntiradi**: hamma yozuv o'zbek lotinida, dasturchi bo'lmagan odam uchun.
+Three ready-made skills for [Claude Code](https://claude.com/claude-code). They explain complicated things **as pictures**: all text in the output is in Uzbek (Latin script), written for people who are not programmers.
 
-| Skill | Nima qiladi | Natija |
+The skill instructions (`SKILL.md`) and templates are in Uzbek as well, because that is the language the skills produce. See [Adapting](#adapting) to switch them to another language.
+
+| Skill | What it does | Output |
 |---|---|---|
-| **dodo** | Savolga bolaga tushuntirgandek sodda javob beradi: bir gap, qo'lda chizilgandek rangli chizma, hayotdan misol, eslab qolish uchun 3 qator | PNG rasm |
-| **qollanma** | Qoida, hisobot, dastur oynasi yoki ish tartibini xodimlarga tarqatsa bo'ladigan rasmli qo'llanma qiladi: bo'limlar, sanali misol, «Ya'ni:» izohi, xulosa | PNG rasm |
-| **ichki-tuzilish** | Tizim yoki jarayonning interaktiv sxemasini chizadi: qutilar, chiziqlar, qadamma-qadam ko'rsatish, yorug'/qorong'i mavzu, PNG saqlash | Bitta HTML fayl |
+| **dodo** | Answers a question the way you would explain it to a child: one sentence, a colourful hand-drawn-style diagram, a real-life example and three lines to remember | PNG image |
+| **qollanma** ("guide") | Turns a rule, a report, an app screen or a work procedure into an illustrated guide you can hand out to staff: numbered sections, a dated worked example, a "That is:" note, a summary | PNG image |
+| **ichki-tuzilish** ("internal structure") | Draws an interactive diagram of a system or process: boxes, connections, step-by-step mode, light / dark theme, PNG export | A single HTML file |
 
-## Namunalar
+## Examples
 
-### dodo — «Valyuta kursi nima?»
+### dodo — "What is an exchange rate?"
 
-<img src="docs/dodo-namuna.png" width="600" alt="dodo namunasi: valyuta kursi qo'lda chizilgandek tushuntirilgan">
+<img src="docs/dodo-namuna.png" width="600" alt="dodo example: the exchange rate explained as a hand-drawn picture">
 
-### qollanma — «Tovarni qaytarish»
+### qollanma — "Returning goods"
 
-<img src="docs/qollanma-namuna.png" width="600" alt="qollanma namunasi: tovarni qaytarish qoidasi">
+<img src="docs/qollanma-namuna.png" width="600" alt="qollanma example: the rule for returning goods">
 
-### ichki-tuzilish — «Do'kondan buyurtma yo'li»
+### ichki-tuzilish — "The path of a shop order"
 
-<img src="docs/ichki-tuzilish-namuna.png" width="800" alt="ichki-tuzilish namunasi: buyurtma yo'li sxemasi">
+<img src="docs/ichki-tuzilish-namuna.png" width="800" alt="ichki-tuzilish example: diagram of an order's path">
 
-Namunalardagi hamma ism, sana va summa to'qima. Ularning manbasi: `skills/dodo/namunalar/`, `skills/qollanma/namunalar/`, `skills/ichki-tuzilish/namunalar/`.
+All names, dates and amounts in the examples are made up. Their sources are in `skills/dodo/namunalar/`, `skills/qollanma/namunalar/` and `skills/ichki-tuzilish/namunalar/`.
 
-## O'rnatish
+## Installation
 
-Claude Code skill'larni `~/.claude/skills/` papkasidan o'qiydi (faqat bitta loyiha uchun bo'lsa — loyihadagi `.claude/skills/`). Omborni yuklab olib, `skills/` ichidagi papkalarni o'sha joyga nusxalang.
+Claude Code reads skills from `~/.claude/skills/` (or from a project's `.claude/skills/` if you want them for one project only). Clone the repository and copy the folders inside `skills/` there.
 
 **Windows (PowerShell):**
 
@@ -44,82 +46,68 @@ mkdir -p ~/.claude/skills
 cp -r claude-skilllar/skills/* ~/.claude/skills/
 ```
 
-Faqat bittasi kerak bo'lsa, o'sha papkani nusxalang (masalan, `skills/dodo`). Claude Code'ni qayta ishga tushiring — skill'lar ro'yxatda chiqadi.
+If you need only one, copy just that folder (for example `skills/dodo`). Restart Claude Code and the skills appear in the list.
 
-## Talablar
+So far the skills have been tested on Windows only.
+
+## Requirements
 
 | | dodo | qollanma | ichki-tuzilish |
 |---|---|---|---|
-| Python 3.10+ | kerak | kerak | kerak |
-| Python paketi | `pillow` | `pillow` | `playwright` |
-| Brauzer | Edge yoki Chrome/Chromium | Edge yoki Chrome/Chromium | Chrome yoki Playwright Chromium |
-| Internet | kerak (shrift va chizish kutubxonasi) | kerak emas | kerak emas |
+| Python 3.10+ | required | required | required |
+| Python package | `pillow` | `pillow` | `playwright` |
+| Browser | Edge or Chrome / Chromium | Edge or Chrome / Chromium | Chrome or Playwright Chromium |
+| Internet | required (font and drawing library) | not required | not required |
 
 ```bash
 pip install pillow playwright
-# Kompyuterda Google Chrome bo'lmasa (faqat ichki-tuzilish uchun):
+# If Google Chrome is not installed (needed for ichki-tuzilish only):
 python -m playwright install chromium
 ```
 
-Brauzer standart joyda bo'lmasa, `dodo` va `qollanma` uchun yo'lini `BRAUZER` muhit o'zgaruvchisida bering:
+If the browser is not in a standard location, pass its path to `dodo` and `qollanma` in the `BRAUZER` environment variable:
 
 ```bash
-BRAUZER="/usr/bin/chromium" python skills/dodo/scripts/rasm.py sahifa.html natija.png
+BRAUZER="/usr/bin/chromium" python skills/dodo/scripts/rasm.py page.html result.png
 ```
 
-## Qanday chaqiriladi
+## How to use
 
-Claude Code'da oddiy gap bilan so'rang — skill o'zi ishga tushadi. Misollar:
+Just ask in plain words in Claude Code and the skill starts by itself. The skills are triggered by Uzbek requests, for example:
 
-- **dodo:** «Marja nima, chizib tushuntir», «API degani nima? bolaga tushuntirgandek», «Kredit bilan lizingning farqi nima — rasm bilan ko'rsat».
-- **qollanma:** «Tovarni qaytarish qoidasini xodimlarga qo'llanma qilib ber», «Bu hisobot qanday o'qiladi — misol bilan tushuntir», «Shartnoma shartlarini rasm qilib ber».
-- **ichki-tuzilish:** «Saytimiz qanday tuzilganini sxema qilib chiz», «Buyurtma qayerdan qayerga borishini ko'rsat», «Rahbarga ko'rsatadigan jarayon sxemasi kerak».
+- **dodo:** «Marja nima, chizib tushuntir» ("What is margin? Explain with a drawing"), «API degani nima? bolaga tushuntirgandek» ("What does API mean? Explain like to a child").
+- **qollanma:** «Tovarni qaytarish qoidasini xodimlarga qo'llanma qilib ber» ("Make the goods-return rule into a guide for staff"), «Bu hisobot qanday o'qiladi — misol bilan tushuntir» ("How do I read this report? Explain with an example").
+- **ichki-tuzilish:** «Saytimiz qanday tuzilganini sxema qilib chiz» ("Draw a diagram of how our site is built"), «Buyurtma qayerdan qayerga borishini ko'rsat» ("Show where an order goes").
 
-Skill nomi bilan ham chaqirish mumkin: `/dodo`, `/qollanma`, `/ichki-tuzilish`.
+You can also call a skill by name: `/dodo`, `/qollanma`, `/ichki-tuzilish`.
 
-Rasmlar odatda joriy papkadagi `chizmalar/`, sxemalar `sxemalar/` ga saqlanadi; boshqa joy kerak bo'lsa, so'rovda ayting.
+Images are saved to `chizmalar/` and diagrams to `sxemalar/` in the current folder by default; say so in your request if you want another place.
 
-## O'zingizga moslash
+## Adapting
 
-- **Rang.** `qollanma` qizil aksentli: `skills/qollanma/assets/qolip.html` dagi qizil kodlarni (`#dc2a44`, `#ee4a5d`, `#c8102e`, `#fdeaed`) o'z brend rangingizga almashtiring. `ichki-tuzilish` uchun `skills/ichki-tuzilish/assets/shablon.html` dagi `--aksent` va `aksent` qiymatlari. `dodo` ranglari `:root` ichida (`--blue`, `--red` …).
-- **Logotip va firma nomi.** `qollanma` qolipida logotip bloki izohga olingan — kerak bo'lsa izohdan chiqarib `BREND` o'rniga nomingizni yozing. `ichki-tuzilish` sxemasida JSON'ga `"imzo": "Firma nomi"` qo'shsangiz, pastki qatorda va saqlangan PNG'da chiqadi.
-- **Til.** Yo'riqnomalar (`SKILL.md`) va qoliplardagi matn o'zbekcha. Boshqa tilga o'tkazish uchun `SKILL.md` dagi «Til» bo'limini va qoliplardagi tugma, sarlavha matnlarini almashtiring. `ichki-tuzilish` kirill harfini xato deb hisoblaydi — kirill kerak bo'lsa, shablondagi «Kirill harfi bor» tekshiruvini olib tashlang.
-- **Uslub.** Qoliplar ataylab bir xil ko'rinishda saqlanadi (har safar o'quvchi bir xil tartibni ko'rsin). O'zgartirsangiz — bir marta, qolipning o'zida.
+- **Colour.** `qollanma` uses a red accent: replace the red codes (`#dc2a44`, `#ee4a5d`, `#c8102e`, `#fdeaed`) in `skills/qollanma/assets/qolip.html` with your brand colour. For `ichki-tuzilish`, change the `--aksent` and `aksent` values in `skills/ichki-tuzilish/assets/shablon.html`. The `dodo` colours are in `:root` (`--blue`, `--red` …).
+- **Logo and company name.** In the `qollanma` template the logo block is commented out — uncomment it and replace `BREND` with your name. In an `ichki-tuzilish` diagram, add `"imzo": "Company name"` to the JSON and it appears in the footer and in the exported PNG.
+- **Language.** The instructions (`SKILL.md`) and the template texts are in Uzbek. To switch to another language, change the «Til» ("Language") section in `SKILL.md` and the button and heading texts in the templates. `ichki-tuzilish` treats Cyrillic letters as an error — if you need Cyrillic, remove the «Kirill harfi bor» check from the template.
+- **Style.** The templates are deliberately kept uniform, so the reader sees the same layout every time. If you change the look, do it once, in the template itself.
 
-## Uchinchi tomon narsalari
+## Third-party components
 
-Omborga hech qanday begona shrift, kutubxona yoki rasm qo'yilmagan. `dodo` qolipi ochilganda internetdan yuklaydi:
+No third-party font, library or image is bundled in this repository. When opened, the `dodo` template loads from the internet:
 
-- [Rough.js](https://github.com/rough-stuff/rough) 4.6.6 — MIT litsenziyasi (jsDelivr CDN orqali);
-- [Caveat](https://fonts.google.com/specimen/Caveat) va [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) shriftlari — SIL Open Font License 1.1 (Google Fonts orqali).
+- [Rough.js](https://github.com/rough-stuff/rough) 4.6.6 — MIT license (via the jsDelivr CDN);
+- the [Caveat](https://fonts.google.com/specimen/Caveat) and [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) fonts — SIL Open Font License 1.1 (via Google Fonts).
 
-Internet bo'lmasa sahifa baribir ochiladi: shakllar tekis chiziladi, shrift tizimdagi qo'lyozmaga o'xshash shriftga almashadi. `qollanma` va `ichki-tuzilish` faqat tizim shriftlarini ishlatadi. Python paketlari (`pillow` — HPND, `playwright` — Apache 2.0) alohida o'rnatiladi.
+Without internet the page still opens: shapes are drawn with straight lines and the font falls back to a handwriting-like system font. `qollanma` and `ichki-tuzilish` use system fonts only. The Python packages (`pillow` — HPND, `playwright` — Apache 2.0) are installed separately.
 
-## Hissa qo'shish
+## Contributing
 
-Xato topsangiz yoki yaxshilash taklifingiz bo'lsa — Issue oching yoki Pull Request yuboring. Iltimos:
+If you find a bug or have an improvement, open an issue or send a pull request. Please:
 
-- matnlar toza o'zbek lotinida bo'lsin (kirill aralashmasin);
-- qolip o'zgarsa, namunani qayta yasab, `docs/` dagi rasmni yangilang;
-- `ichki-tuzilish` o'zgarsa, `python skills/ichki-tuzilish/scripts/yasash.py skills/ichki-tuzilish/namunalar/buyurtma.json natija.html` ogohlantirishsiz o'tsin;
-- haqiqiy odam ismi, telefon, manzil yoki korxona ma'lumoti qo'shmang.
+- keep output texts in clean Uzbek Latin script (no Cyrillic mixed in);
+- when a template changes, rebuild the example and update the image in `docs/`;
+- when `ichki-tuzilish` changes, make sure `python skills/ichki-tuzilish/scripts/yasash.py skills/ichki-tuzilish/namunalar/buyurtma.json result.html` runs without warnings;
+- do not add real people's names, phone numbers, addresses or company data.
 
-## Litsenziya
+## License
 
-[MIT](LICENSE) — bepul ishlatish, o'zgartirish va tarqatish mumkin.
-
----
-
-## English
-
-Three [Claude Code](https://claude.com/claude-code) skills that explain things **as pictures**, written in Uzbek (Latin script) for non-programmers:
-
-- **dodo** — answers a question "like you would to a child": one sentence, a colourful hand-drawn diagram (Rough.js), a real-life example and three takeaways. Output: PNG.
-- **qollanma** — turns a rule, report, app screen or procedure into a one-page illustrated guide with numbered sections, a dated worked example, "two cases" cards and a summary. Output: PNG.
-- **ichki-tuzilish** — draws an interactive architecture / process diagram from a small JSON file: glass style, light/dark theme, step-by-step mode, PNG export, and an automatic layout check (overlapping lines, crossed boxes, Cyrillic text, mobile overflow). Output: a single self-contained HTML file.
-
-**Install:** copy the folders from `skills/` into `~/.claude/skills/` (or a project's `.claude/skills/`) and restart Claude Code.
-
-**Requirements:** Python 3.10+, `pip install pillow playwright`, Edge or Chrome/Chromium (or `python -m playwright install chromium`). `dodo` needs internet for its font and Rough.js; set `BRAUZER=/path/to/chrome` if the browser is not found.
-
-**License:** MIT. No third-party fonts or libraries are bundled; `dodo` loads Rough.js (MIT) and Google Fonts Caveat / Patrick Hand (OFL 1.1) from CDNs at view time.
+[MIT](LICENSE) — free to use, modify and distribute.
