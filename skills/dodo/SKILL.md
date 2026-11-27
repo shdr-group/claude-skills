@@ -1,112 +1,114 @@
 ---
 name: dodo
-description: "Savolga yosh bolaga tushuntirgandek sodda javob beradi va uni rangli, qo'lda chizilgandek chizma qilib ko'rsatadi: bitta rasm (PNG fayl, oq qog'oz) — bir gaplik javob, katta tushunarli chizma, hayotdan misol va eslab qolish uchun 3 qator. Foydalanuvchi 'chizib tushuntir', 'sodda tushuntir', 'bolaga tushuntirgandek', 'rasm bilan ko'rsat', 'sxemasini chiz', 'tushunmadim', 'bu nima degani', 'qanday ishlaydi', 'farqi nima', 'nega bunday' desa yoki biror tushuncha, jarayon, hisob-kitob, raqam yoki texnik narsani (marja, kurs, server, API, soliq, sayt qanday ishlashi, hisobot, shartnoma sharti va h.k.) tushunmay so'rasa — shu skillni ishlating. Oddiy fakt so'ralganda (bugun sana nechchi, fayl qayerda) kerak emas. Sayt, server, robot yoki jarayonning ko'p qutili ichki tuzilish sxemasi kerak bo'lsa — ichki-tuzilish."
+description: "Answers a question as simply as you would explain it to a child and shows it as a colourful, hand-drawn-style picture: one image (PNG, white paper) with a one-sentence answer, a large clear drawing, a real-life example and 3 lines to remember. Use this skill when the user says 'draw it and explain', 'explain simply', 'explain like I'm five', 'show me with a picture', 'draw a diagram of it', 'I don't get it', 'what does this mean', 'how does it work', 'what's the difference', 'why is it like this', or asks about a concept, process, calculation, number or technical thing they don't understand (margin, exchange rate, server, API, tax, how a website works, a report, a contract clause, etc.). Also triggers on the same requests in other languages. Not needed for plain facts (what is today's date, where is a file). For a multi-box diagram of how a site, server, bot or process is built inside, use system-diagram."
 ---
 
-# Dodo — chizib tushuntir
+# Dodo — explain it with a drawing
 
-Foydalanuvchi dasturchi bo'lmasligi mumkin: tadbirkor, buxgalter, sotuvchi, talaba. Unga uzun matn emas, bir qarashda tushuniladigan rasm kerak. Bu skill har qanday savolga shunday javob beradi: avval bir gap, keyin chizma, keyin hayotdan misol.
+The user may not be a programmer: a business owner, an accountant, a salesperson, a student. They need a picture they understand at a glance, not a long text. This skill answers any question the same way: first one sentence, then a drawing, then a real-life example.
 
-"Yosh bolaga tushuntirgandek" — sodda degani, erkalatib gapirish degani emas. Katta odamga hurmat bilan, lekin birorta notanish so'zsiz.
+"Explain it like to a child" means simple, not talking down. Speak to an adult with respect, but without a single unfamiliar word.
 
-## Ish tartibi
+## Language
 
-### 1. Avval to'g'ri javobni toping
+Write every text in the picture (and the short chat reply) in **the language the user writes in**; if it is unclear, use English. Keep the whole picture in that one language and one script, do not mix scripts within one output. Set the page's `<html lang="…">` to that language.
 
-Soddalashtirishdan oldin javobning o'zi to'g'ri bo'lishi kerak. Savol foydalanuvchining o'z narsasi haqida bo'lsa (sayti, fayli, hisoboti, boti, shartnomasi) — faylni yoki kodni ochib qarang, taxmin qilmang. Bilmagan narsangizni chizmaga solmang: "bunisini bilmayman" deb ayting.
+- Short sentences: one idea per sentence.
+- No technical words. If one cannot be avoided, explain it in brackets the first time: "server (a computer that is always on)".
+- No abbreviations, jargon from another language, code or file paths in the picture.
+- No words like "simply", "just", "obviously" — they make a person who did not understand feel awkward.
 
-### 2. Bitta asosiy fikrni ajrating
+## Workflow
 
-Javobni bir gapga sig'diring. Sig'masa — hali o'zingiz yaxshi tushunmagansiz yoki savol ikkita; ikkita bo'lsa, ikkita chizma qiling. Shu gap rasmning eng tepasida turadi, chizma esa aynan shu gapni ko'rsatadi.
+### 1. Find the correct answer first
 
-### 3. Foydalanuvchi dunyosidan misol toping
+Before simplifying, the answer itself must be right. If the question is about the user's own thing (their site, file, report, bot, contract), open the file or the code and look; do not guess. Do not put anything you do not know into the drawing: say "I don't know this part".
 
-O'xshatishni u har kuni ko'radigan narsalardan oling: do'kon, ombor, kassa, bozor, yuk mashinasi, daftar, kalit va qulf, navbat. "Server" — kechasi ham ochiq turadigan do'kon; "API" — ombor derazasi, undan faqat so'ralgan narsa uzatiladi; "zaxira nusxa" — daftarning ikkinchi nusxasi boshqa uyda. O'xshatish bitta bo'lsin va oxirigacha o'shanda qoling.
+### 2. Pick out one main idea
 
-Sonlar bo'lsa, foydalanuvchining o'z sonlarini ishlating (agar u bergan bo'lsa). Bo'lmasa, yumaloq misol sonlar oling (100, 80, 20) va chizma ostida "sonlar misol uchun" deb yozing.
+Fit the answer into one sentence. If it does not fit, you do not understand it well enough yet, or the question is really two questions; if it is two, make two drawings. That sentence goes at the very top of the picture, and the drawing shows exactly that sentence.
 
-### 4. Chizma turini tanlang
+### 3. Find an example from the user's world
 
-Fikrga qarab bittasini oling, aralashtirmang:
+Take the comparison from things they see every day: a shop, a warehouse, a cash desk, a market, a lorry, a notebook, a key and a lock, a queue. "Server" — a shop that stays open at night too; "API" — a warehouse window that hands out only what you ask for; "backup" — a second copy of the notebook kept in another house. Use one comparison and stay with it to the end.
 
-| Savol turi | Chizma |
+If there are numbers, use the user's own numbers (if they gave any). If not, take round example numbers (100, 80, 20) and write "numbers are for example only" under the drawing.
+
+### 4. Choose the type of drawing
+
+Take one type that fits the idea; do not mix them:
+
+| Kind of question | Drawing |
 |---|---|
-| "Qanday ishlaydi", "nima bo'ladi" | Ketma-ket qadamlar, strelka bilan (ko'pi bilan 5 qadam) |
-| "Farqi nima", "qaysi biri yaxshi" | Ikki ustun yonma-yon, bir xil qatorlar |
-| "Nimadan iborat", "pul qayerga ketdi" | Butun va uning bo'laklari (bo'lingan to'rtburchak) |
-| "Nega bunday bo'ldi" | Sabab → oqibat zanjiri |
-| Hisob-kitob | Sonli qutilar: A − B = C |
-| "Qachon", muddatlar | Vaqt chizig'i |
-| Takrorlanadigan jarayon | Doira bo'ylab qadamlar |
+| "How does it work", "what happens" | Steps in a row with arrows (at most 5 steps) |
+| "What's the difference", "which is better" | Two columns side by side, same rows |
+| "What is it made of", "where did the money go" | A whole and its parts (a divided rectangle) |
+| "Why did this happen" | Cause → effect chain |
+| A calculation | Number boxes: A − B = C |
+| "When", deadlines | A timeline |
+| A repeating process | Steps around a circle |
 
-Qoidalar — nega muhimligi bilan:
-- **Ko'pi bilan 7 ta element.** Ko'p bo'lsa ko'z yo'qoladi; ortiqchasini olib tashlang yoki ikkinchi chizmaga bo'ling.
-- **Har qutida 1–4 so'z va, bo'lsa, bitta katta son.** Gap chizma ichiga emas, ostiga yoziladi.
-- **Yozuv katta** — telefonda ham o'qilsin (qolip o'lchamlarini kichraytirmang).
-- **Rang ko'p, lekin ma'noli:** har xil narsa har xil yorqin rangda, bir xil narsa bir xil rangda; natija yashil.
-- **Chapdan o'ngga yoki yuqoridan pastga** o'qilsin; strelkalar kesishmasin.
+Rules — with the reason they matter:
+- **At most 7 elements.** With more, the eye gets lost; drop the extra ones or split them into a second drawing.
+- **1–4 words in each box and, if needed, one big number.** Sentences go under the drawing, not inside it.
+- **Large text** — it must be readable on a phone too (do not shrink the template sizes).
+- **Lots of colour, but meaningful:** different things in different bright colours, the same thing in the same colour; the result is green.
+- **Reads left to right or top to bottom**; arrows do not cross.
 
-### 5. Rasmni yasang
+### 5. Make the picture
 
-**Natija — rasm (PNG).** Rasmni saqlab qo'yish va messenjerda yuborish oson.
+**The result is a picture (PNG).** It is easy to save and to send in a messenger.
 
-**Uslub: oq qog'oz, rangli, qo'lda chizilgandek, shakllar har xil.** Flomaster ranglari, qo'lyozma shrift, shtrixlab bo'yalgan shakllar, egri strelkalar, yopishqoq sariq qog'oz. Bunday qilmang: tekis "ofis" ko'rinishi; katakli yoki qorong'i fon; hammasi bir xil to'rtburchak.
+**Style: white paper, colourful, hand-drawn, varied shapes.** Marker colours, a handwriting font, hatched fills, curved arrows, a yellow sticky note. Do not do: a flat "office" look; a grid or dark background; all identical rectangles.
 
-`assets/qolip.html` — tayyor namuna ("Marja nima?"). Uni vaqtinchalik papkaga mavzuga mos nom bilan nusxalang (`kurs-nima.html`) va mazmunini almashtiring. Uslub (CSS) va chizish kodi sinalgan — ularga tegmang; foydalanuvchi har safar bir xil ko'rinishga o'rgansin:
+`assets/template.html` is a ready-made example ("What is margin?"). Copy it to a temporary folder under a name that fits the topic (`exchange-rate.html`) and replace the content. The style (CSS) and the drawing code are tested — do not touch them, so the user gets used to the same look every time:
 
-1. **Savol** — foydalanuvchining so'zlari bilan, sarlavha qilib (`<h1>`).
-2. **Bir gaplik javob** — eng muhim so'zlari `<mark>` ichida (sariq marker bilan chizilgandek chiqadi).
-3. **Chizma** — skript ichidagi `SCENE` ro'yxati (`SKILL:` izohlari orasida). Faqat shu ro'yxat almashtiriladi; Rough.js uni qo'lda chizilgandek qiladi.
-4. **Hayotdan misol** — 2–3 gap (sariq qog'ozda).
-5. **Eslab qoling** — aynan 3 qator, har biri bir gap.
-6. **Aniqroq aytganda** — o'xshatish qayerda to'liq to'g'ri emasligi, bir-ikki gap. Soddalashtirish yolg'onga aylanmasligi uchun shu qism kerak; aytadigan gap bo'lmasa, bo'limni olib tashlang.
+1. **Question** — in the user's words, as the heading (`<h1>`). The small label above it ("Question:") is translated too.
+2. **One-sentence answer** — its most important words inside `<mark>` (they come out as if highlighted with a yellow marker).
+3. **Drawing** — the `SCENE` list in the script (between the `SKILL:` comments). Only this list is replaced; Rough.js makes it look hand-drawn.
+4. **Real-life example** — 2–3 sentences (on the yellow note).
+5. **Remember** — exactly 3 lines, one sentence each.
+6. **To be precise** — one or two sentences on where the comparison is not fully accurate. This part keeps the simplification from turning into a lie; if there is nothing to say, remove the block.
 
-**`SCENE` qanday yoziladi.** `w`, `h` — maydon o'lchami (eni 900, bo'yi 360–520). Ranglar: `blue`, `red`, `green`, `yellow`, `orange`, `purple`, `pink`, `teal`, `ink`.
+**How to write `SCENE`.** `w`, `h` — the size of the area (width 900, height 360–520). Colours: `blue`, `red`, `green`, `yellow`, `orange`, `purple`, `pink`, `teal`, `ink`.
 
-| Element | Yozilishi | Nima uchun |
+| Element | Syntax | What for |
 |---|---|---|
-| Shakl | `{t:"node", shape, x,y,w,h, c, title, big, small}` | Asosiy narsalar; `big` — katta son. `x,y` — chap yuqori burchak |
-| Yozuv | `{t:"text", x,y, s, size, c, anchor}` | Belgilar (−, =, +), xulosa gapi |
-| Strelka | `{t:"arrow", from:[x,y], to:[x,y], bend, c}` | Yo'nalish; `bend` — egilish (0 = to'g'ri, ± tomonni almashtiradi) |
-| To'lqinli chiziq | `{t:"under", x,y,w, c}` | Xulosa ostiga urg'u |
-| Yulduzcha | `{t:"star", x,y,r, c}` | Bezak — ko'pi bilan 2 ta, eng muhim shakl burchagiga |
+| Shape | `{t:"node", shape, x,y,w,h, c, title, big, small}` | The main things; `big` — a big number. `x,y` — top-left corner |
+| Text | `{t:"text", x,y, s, size, c, anchor}` | Signs (−, =, +), the summary sentence |
+| Arrow | `{t:"arrow", from:[x,y], to:[x,y], bend, c}` | Direction; `bend` — curvature (0 = straight, ± switches the side) |
+| Wavy line | `{t:"under", x,y,w, c}` | Underlines the summary |
+| Star | `{t:"star", x,y,r, c}` | Decoration — at most 2, on the corner of the most important shape |
 
-`shape` turlari — **bitta chizmada kamida 3 xil shakl ishlating**, bir xil turdagi narsalar bir xil shaklda bo'lsin:
+`shape` types — **use at least 3 different shapes in one drawing**; things of the same kind get the same shape:
 
-| shape | Ko'rinishi | Nimaga mos | Eng kichik o'lcham (3 qator yozuv bilan) |
+| shape | Looks like | Good for | Smallest size (with 3 lines of text) |
 |---|---|---|---|
-| `rect` | to'rtburchak | boshlanish, narsa, pul | 220 × 170 |
-| `ellipse` | doira / oval | natija, odam, aylanma qadam | 240 × 200 |
-| `hex` | olti burchak | xarajat, ish, jarayon | 260 × 180 |
-| `tag` | o'ngga uchli yorliq | "keyingi qadamga o'tadi" | 260 × 170 |
-| `diamond` | romb | savol yoki tanlov ("ha / yo'q") — faqat `title`, qisqa | 240 × 200 |
-| `cloud` | bulut | fikr, xulosa, "eslab qoling" — `title` + `big` | 290 × 170 |
+| `rect` | rectangle | the start, a thing, money | 220 × 170 |
+| `ellipse` | circle / oval | a result, a person, a step in a cycle | 240 × 200 |
+| `hex` | hexagon | a cost, work, a process | 260 × 180 |
+| `tag` | label pointing right | "moves on to the next step" | 260 × 170 |
+| `diamond` | rhombus | a question or choice ("yes / no") — `title` only, short | 240 × 200 |
+| `cloud` | cloud | an idea, a conclusion, "remember" — `title` + `big` | 290 × 170 |
 
-Joylash: shakllar orasida kamida 60 bo'shliq (belgi yoki strelka sig'sin); yozuvlar shakldan chiqmasin — `title` 16 belgidan, `small` 20 belgidan oshmasin. Har xil narsaga har xil rang, natijaga `green`, e'tibor qaratiladigan joyga `red`. Xulosa gapi chizmaning pastida, `size` 40–44.
+Placement: at least 60 of space between shapes (so a sign or an arrow fits); text must not stick out of a shape — `title` at most 16 characters, `small` at most 20 (words in some languages are long: shorten them or make the shape wider). A different colour for each different thing, `green` for the result, `red` where attention is needed. The summary sentence goes at the bottom of the drawing, `size` 40–44.
 
-**Rasmga aylantirish.** Foydalanuvchi joy aytmasa, rasm joriy papkadagi `chizmalar/` ga saqlanadi, nomi: `<yil-oy-kun> <mavzu>.png`. Skript shu skill papkasining `scripts/` ichida:
+**Turning it into an image.** If the user does not name a place, the image is saved to `drawings/` in the current folder, named `<year-month-day> <topic>.png`. The script is in this skill folder's `scripts/`:
 
 ```bash
-python "<skill papkasi>/scripts/rasm.py" "<vaqtinchalik papka>/kurs-nima.html" "chizmalar/2026-10-05 Kurs nima.png"
+python "<skill folder>/scripts/render.py" "<temporary folder>/exchange-rate.html" "drawings/2026-10-05 Exchange rate.png"
 ```
 
-Skript sahifani Edge yoki Chrome'da 2 baravar aniqlikda rasmga oladi va pastdagi bo'sh joyni qirqadi. Kerak: Python 3.10+, `pillow` paketi, Edge yoki Chrome. Internet kerak: qo'lyozma shrift va chizish kutubxonasi tarmoqdan yuklanadi (internetsiz ham ochiladi, lekin shrift oddiyroq, shakllar tekis chiqadi).
+The script takes a screenshot of the page in Edge or Chrome at 2x resolution and crops the empty space at the bottom. Requires: Python 3.10+, the `pillow` package, Edge or Chrome (if the browser is not found, pass its path in the `BROWSER_PATH` environment variable). Internet is needed: the handwriting font and the drawing library load from the network (without internet the page still opens, but the font is plainer and the shapes are straight).
 
-**Rasmni o'zingiz bir marta oching** (`Read` bilan) — chizma bu skillning asosiy mahsuloti: yozuvlar shakldan chiqmagani, strelkalar yozuv ustidan o'tmagani va harflar qo'lyozma shriftda chiqqanini tekshiring. Nuqson bo'lsa `SCENE` ni tuzatib, bir marta qayta chiqaring.
+**Open the image yourself once** (with `Read`) — the drawing is the main product of this skill: check that no text sticks out of a shape, that no arrow runs over text and that the letters came out in the handwriting font. If something is wrong, fix `SCENE` and render once more.
 
-So'ng rasmni foydalanuvchiga oching: Windows'da `Start-Process "<fayl.png>"`, macOS'da `open "<fayl.png>"`, Linux'da `xdg-open "<fayl.png>"`.
+Then open the image for the user: on Windows `Start-Process "<file.png>"`, on macOS `open "<file.png>"`, on Linux `xdg-open "<file.png>"`.
 
-### 6. Chatda qisqa javob
+### 6. A short reply in chat
 
-Chatga faqat: bir gaplik javob va rasm fayli yo'li. Chizmadagi narsani matnda qayta yozmang. Oxirida bitta taklif: "Qaysi joyi tushunarsiz bo'lsa ayting — o'sha qismini alohida chizaman."
+In the chat, only: the one-sentence answer and the path of the image file. Do not repeat in text what is in the drawing. End with one offer: "Tell me which part is unclear and I'll draw that part separately."
 
-## Til
+## If the drawing does not help
 
-- O'zbekcha (lotin yozuvi), qisqa gaplar: bir gapda bir fikr.
-- Texnik so'z ishlatmang. Ishlatmasa bo'lmasa — birinchi marta qavsda tushuntiring: "server (doim yoniq turadigan kompyuter)".
-- Qisqartma, inglizcha atama, kod, fayl yo'li rasmga chiqmaydi.
-- "Shunchaki", "oddiygina", "ma'lumki" kabi so'zlar yo'q — ular tushunmagan odamni noqulay qiladi.
-
-## Agar chizma yoqmasa
-
-Foydalanuvchi "baribir tushunmadim" desa, o'sha chizmani kattalashtirmang — boshqa o'xshatish va boshqa chizma turi bilan qaytadan tushuntiring. Qaysi qismi tushunarsizligini so'rang va faqat o'sha qismga yangi rasm qiling.
+If the user says "I still don't get it", do not enlarge the same drawing — explain again with a different comparison and a different type of drawing. Ask which part is unclear and make a new picture for that part only.

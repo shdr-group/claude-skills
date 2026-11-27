@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="uz">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Kurs nima</title>
+<title>What is an exchange rate</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap">
 <style>
-/* Bu sahifa RASMGA olinadi (scripts/rasm.py): eni 1000px, oq qog'oz, bitta ustun. */
+/* This page is turned INTO AN IMAGE (scripts/render.py): 1000px wide, white paper, one column. */
 :root {
   --bg: #ffffff;
   --ink: #1c2540;
@@ -53,60 +53,60 @@ p { margin: 0; }
 </head>
 <body>
 <div class="page">
-  <p class="q">Savol:</p>
-  <h1>Valyuta kursi nima?</h1>
+  <p class="q">Question:</p>
+  <h1>What is an exchange rate?</h1>
 
-  <p class="answer">Kurs — <mark>bir dollar bugun necha so'm turishi</mark>, ya'ni dollarning narxi.</p>
+  <p class="answer">The rate is <mark>how many euros one dollar costs today</mark>, that is, the price of a dollar.</p>
 
   <div class="pic">
     <svg id="scene"></svg>
-    <p class="cap">Chizmadagi sonlar — misol uchun.</p>
+    <p class="cap">The numbers in the drawing are for example only.</p>
   </div>
 
   <section class="note">
-    <h2>Hayotdan misol</h2>
-    <p>Bozorda olma kilosi 12 ming so'm bo'lsa, 10 kilo olma 120 ming turadi. Dollar ham xuddi olmadek: kurs — uning bir donasining narxi.</p>
+    <h2>A real-life example</h2>
+    <p>If a kilo of apples costs 2 euros at the market, 10 kilos cost 20 euros. A dollar is just like an apple: the rate is the price of one of them.</p>
   </section>
 
   <section>
-    <h2><span class="hl">Eslab qoling</span></h2>
+    <h2><span class="hl">Remember</span></h2>
     <ul class="remember">
-      <li><span class="n">1</span><span>Kurs har kuni o'zgarishi mumkin.</span></li>
-      <li><span class="n">2</span><span>Dollar summasini kursga ko'paytirsangiz, so'mi chiqadi.</span></li>
-      <li><span class="n">3</span><span>Hisobda doim qaysi kunning kursi olinganini yozing.</span></li>
+      <li><span class="n">1</span><span>The rate can change every day.</span></li>
+      <li><span class="n">2</span><span>Multiply the dollars by the rate and you get the euros.</span></li>
+      <li><span class="n">3</span><span>In your books, always write down which day's rate you used.</span></li>
     </ul>
   </section>
 
-  <p class="fine">Aniqroq aytganda: bankda sotib olish va sotish kursi biroz farq qiladi. Rasmiy kurs esa ikkalasidan ham boshqacha bo'lishi mumkin.</p>
+  <p class="fine">To be precise: at a bank the buying and selling rates differ a little. The official rate can differ from both.</p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
 <script>
 (function () {
-  /* ==== SKILL: har savolda faqat shu SCENE almashtiriladi ====
-     w, h — chizma maydoni (eni 900 atrofida). Ranglar: blue red green yellow orange purple pink teal ink.
+  /* ==== SKILL: for each question only this SCENE is replaced ====
+     w, h — drawing area (width around 900). Colours: blue red green yellow orange purple pink teal ink.
      node  {t:"node", shape, x,y,w,h, c, title, big, small, fill}
-           shape: rect | ellipse | diamond | hex | tag | cloud     (x,y — chap yuqori burchak)
-           fill (ixtiyoriy): hachure | cross-hatch | zigzag | solid
-     text  {t:"text", x,y, s, size, c, anchor}            qo'lyozma yozuv (anchor: start|middle|end)
-     arrow {t:"arrow", from:[x,y], to:[x,y], bend, c}     egri strelka (bend: egilish, 0 = to'g'ri)
-     under {t:"under", x,y,w, c}                          so'z ostiga to'lqinli chiziq
-     star  {t:"star", x,y,r, c}                           yulduzcha (bezak, ko'pi bilan 2 ta)
+           shape: rect | ellipse | diamond | hex | tag | cloud     (x,y — top-left corner)
+           fill (optional): hachure | cross-hatch | zigzag | solid
+     text  {t:"text", x,y, s, size, c, anchor}            handwritten text (anchor: start|middle|end)
+     arrow {t:"arrow", from:[x,y], to:[x,y], bend, c}     curved arrow (bend: curvature, 0 = straight)
+     under {t:"under", x,y,w, c}                          wavy line under a word
+     star  {t:"star", x,y,r, c}                           star (decoration, at most 2)
   */
   var SCENE = { w: 900, h: 470, items: [
-    { t: "node", shape: "rect", x: 16, y: 50, w: 230, h: 180, c: "blue", title: "Sizda bor", big: "100 $", small: "dollar" },
+    { t: "node", shape: "rect", x: 16, y: 50, w: 230, h: 180, c: "blue", title: "You have", big: "$100", small: "dollars" },
     { t: "text", x: 280, y: 165, s: "×", size: 70, c: "ink", anchor: "middle" },
-    { t: "node", shape: "hex", x: 312, y: 50, w: 270, h: 180, c: "orange", title: "Bugungi kurs", big: "12 000", small: "1 $ uchun so'm" },
+    { t: "node", shape: "hex", x: 312, y: 50, w: 270, h: 180, c: "orange", title: "Today's rate", big: "0.90", small: "euros for $1" },
     { t: "text", x: 614, y: 165, s: "=", size: 70, c: "ink", anchor: "middle" },
-    { t: "node", shape: "ellipse", x: 640, y: 40, w: 252, h: 200, c: "green", title: "Qo'lingizga", big: "1,2 mln", small: "so'm" },
+    { t: "node", shape: "ellipse", x: 640, y: 40, w: 252, h: 200, c: "green", title: "You get", big: "90", small: "euros" },
     { t: "star", x: 870, y: 40, r: 20, c: "yellow" },
     { t: "arrow", from: [766, 246], to: [752, 296], bend: 0, c: "red" },
-    { t: "node", shape: "cloud", x: 600, y: 286, w: 290, h: 176, c: "purple", title: "kurs oshsa", big: "ko'proq" },
-    { t: "text", x: 30, y: 372, s: "Kurs — dollarning narxi", size: 44, c: "red", anchor: "start" },
+    { t: "node", shape: "cloud", x: 600, y: 286, w: 290, h: 176, c: "purple", title: "rate goes up", big: "more" },
+    { t: "text", x: 30, y: 372, s: "Rate = price of a dollar", size: 44, c: "red", anchor: "start" },
     { t: "under", x: 30, y: 388, w: 400, c: "yellow" },
     { t: "arrow", from: [450, 360], to: [596, 372], bend: -24, c: "red" }
   ] };
-  /* ==== SKILL: almashtiriladigan qism tugadi ==== */
+  /* ==== SKILL: end of the part to replace ==== */
 
   var NS = "http://www.w3.org/2000/svg";
   var svg = document.getElementById("scene");

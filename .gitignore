@@ -5,6 +5,7 @@ venv/
 .DS_Store
 Thumbs.db
 desktop.ini
-# skill'lar ishlaganda yaratadigan natijalar
-chizmalar/
-sxemalar/
+# results the skills create when they run
+drawings/
+diagrams/
+result.html

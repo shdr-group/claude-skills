@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="uz">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Marja nima</title>
+<title>What is margin</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap">
 <style>
-/* Bu sahifa RASMGA olinadi (scripts/rasm.py): eni 1000px, oq qog'oz, bitta ustun. */
+/* This page is turned INTO AN IMAGE (scripts/render.py): 1000px wide, white paper, one column. */
 :root {
   --bg: #ffffff;
   --ink: #1c2540;
@@ -53,60 +53,60 @@ p { margin: 0; }
 </head>
 <body>
 <div class="page">
-  <p class="q">Savol:</p>
-  <h1>Marja nima?</h1>
+  <p class="q">Question:</p>
+  <h1>What is margin?</h1>
 
-  <p class="answer">Marja — sotgan pulingizning <mark>qancha qismi o'zingizda foyda bo'lib qolishi</mark>.</p>
+  <p class="answer">Margin is <mark>how much of the money from a sale stays with you as profit</mark>.</p>
 
   <div class="pic">
     <svg id="scene"></svg>
-    <p class="cap">Chizmadagi sonlar — misol uchun.</p>
+    <p class="cap">The numbers in the drawing are for example only.</p>
   </div>
 
   <section class="note">
-    <h2>Hayotdan misol</h2>
-    <p>Bozordan olmani 8 ming so'mga olib, 10 ming so'mga sotdingiz. Qo'lingizda 2 ming so'm qoldi. O'n mingning ikki mingi — bu 20%. Marja shu.</p>
+    <h2>A real-life example</h2>
+    <p>You buy apples at the market for $8 and sell them for $10. You have $2 left in your hand. Two dollars out of ten is 20%. That is the margin.</p>
   </section>
 
   <section>
-    <h2><span class="hl">Eslab qoling</span></h2>
+    <h2><span class="hl">Remember</span></h2>
     <ul class="remember">
-      <li><span class="n">1</span><span>Marja foizda aytiladi: 100 $ savdodan qancha foyda qolgani.</span></li>
-      <li><span class="n">2</span><span>Savdo katta bo'lsa ham marja past bo'lishi mumkin — ko'p sotib, kam qoladi.</span></li>
-      <li><span class="n">3</span><span>Marja past bo'lsa, yo narx arzon qo'yilgan, yo tovar qimmatga olingan.</span></li>
+      <li><span class="n">1</span><span>Margin is given in percent: how much profit stays from $100 of sales.</span></li>
+      <li><span class="n">2</span><span>Sales can be big while the margin is low: you sell a lot but keep little.</span></li>
+      <li><span class="n">3</span><span>A low margin means the price is too low or the goods were bought too dear.</span></li>
     </ul>
   </section>
 
-  <p class="fine">Aniqroq aytganda: bu yerda faqat tovar narxi ayirilgan. Ijara, oylik, yo'l xarajati chiqarilsa, qolgani sof foyda bo'ladi — u bundan kam.</p>
+  <p class="fine">To be precise: only the cost of the goods is taken away here. Take away rent, wages and transport too and what is left is net profit, which is smaller.</p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
 <script>
 (function () {
-  /* ==== SKILL: har savolda faqat shu SCENE almashtiriladi ====
-     w, h — chizma maydoni (eni 900 atrofida). Ranglar: blue red green yellow orange purple pink teal ink.
+  /* ==== SKILL: for each question only this SCENE is replaced ====
+     w, h — drawing area (width around 900). Colours: blue red green yellow orange purple pink teal ink.
      node  {t:"node", shape, x,y,w,h, c, title, big, small, fill}
-           shape: rect | ellipse | diamond | hex | tag | cloud     (x,y — chap yuqori burchak)
-           fill (ixtiyoriy): hachure | cross-hatch | zigzag | solid
-     text  {t:"text", x,y, s, size, c, anchor}            qo'lyozma yozuv (anchor: start|middle|end)
-     arrow {t:"arrow", from:[x,y], to:[x,y], bend, c}     egri strelka (bend: egilish, 0 = to'g'ri)
-     under {t:"under", x,y,w, c}                          so'z ostiga to'lqinli chiziq
-     star  {t:"star", x,y,r, c}                           yulduzcha (bezak, ko'pi bilan 2 ta)
+           shape: rect | ellipse | diamond | hex | tag | cloud     (x,y — top-left corner)
+           fill (optional): hachure | cross-hatch | zigzag | solid
+     text  {t:"text", x,y, s, size, c, anchor}            handwritten text (anchor: start|middle|end)
+     arrow {t:"arrow", from:[x,y], to:[x,y], bend, c}     curved arrow (bend: curvature, 0 = straight)
+     under {t:"under", x,y,w, c}                          wavy line under a word
+     star  {t:"star", x,y,r, c}                           star (decoration, at most 2)
   */
   var SCENE = { w: 900, h: 470, items: [
-    { t: "node", shape: "rect", x: 16, y: 50, w: 230, h: 180, c: "blue", title: "Sotdingiz", big: "100 $", small: "mijoz bergan pul" },
+    { t: "node", shape: "rect", x: 16, y: 50, w: 230, h: 180, c: "blue", title: "You sold", big: "$100", small: "the customer paid" },
     { t: "text", x: 280, y: 165, s: "−", size: 70, c: "ink", anchor: "middle" },
-    { t: "node", shape: "hex", x: 312, y: 50, w: 270, h: 180, c: "orange", title: "Tovarning o'zi", big: "80 $", small: "siz to'lagan narx" },
+    { t: "node", shape: "hex", x: 312, y: 50, w: 270, h: 180, c: "orange", title: "The goods", big: "$80", small: "what you paid" },
     { t: "text", x: 614, y: 165, s: "=", size: 70, c: "ink", anchor: "middle" },
-    { t: "node", shape: "ellipse", x: 644, y: 40, w: 244, h: 200, c: "green", title: "Sizda qoldi", big: "20 $", small: "bu — foyda" },
+    { t: "node", shape: "ellipse", x: 644, y: 40, w: 244, h: 200, c: "green", title: "You keep", big: "$20", small: "this is profit" },
     { t: "star", x: 866, y: 40, r: 20, c: "yellow" },
     { t: "arrow", from: [766, 246], to: [752, 296], bend: 0, c: "red" },
-    { t: "node", shape: "cloud", x: 600, y: 286, w: 290, h: 176, c: "purple", title: "marja", big: "20%" },
-    { t: "text", x: 30, y: 372, s: "100 $ dan 20 $ qoldi", size: 44, c: "red", anchor: "start" },
+    { t: "node", shape: "cloud", x: 600, y: 286, w: 290, h: 176, c: "purple", title: "margin", big: "20%" },
+    { t: "text", x: 30, y: 372, s: "$20 left from $100", size: 44, c: "red", anchor: "start" },
     { t: "under", x: 30, y: 388, w: 330, c: "yellow" },
     { t: "arrow", from: [380, 360], to: [596, 372], bend: -24, c: "red" }
   ] };
-  /* ==== SKILL: almashtiriladigan qism tugadi ==== */
+  /* ==== SKILL: end of the part to replace ==== */
 
   var NS = "http://www.w3.org/2000/svg";
   var svg = document.getElementById("scene");

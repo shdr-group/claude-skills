@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="uz"><head><meta charset="utf-8">
-<!-- QOLLANMA QOLIPI. Uslub (style) ga tegilmaydi. Faqat body ichidagi bloklar mazmuni almashtiriladi;
-     keraksiz blok butunlay olib tashlanadi, kerakli blok nusxalanadi. Har blok tepasida izoh bor. -->
+<html lang="en"><head><meta charset="utf-8">
+<!-- ILLUSTRATED GUIDE TEMPLATE. Do not touch the style. Only the content of the blocks inside body is replaced;
+     a block that is not needed is removed completely, a needed block can be copied. Each block has a comment above it. -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#fff;font-family:"Segoe UI",Arial,sans-serif;color:#1f2430;width:1000px;padding:24px;font-size:19px;line-height:1.45}
 b{font-weight:700}
 .red{color:#d93636;font-weight:700}.grn{color:#14803f;font-weight:700}.blu{color:#dc2a44;font-weight:700}
-/* sarlavha */
+/* title */
 .head{display:flex;gap:14px;align-items:stretch}
 .logo{display:flex;align-items:center;padding:0 18px 0 4px;border-right:6px solid #1f2430}
 .logo span{background:#1f2430;color:#fff;border-radius:10px;padding:2px 12px;font-weight:800;font-size:30px}
 .title{flex:1;background:linear-gradient(135deg,#ee4a5d,#c8102e);color:#fff;border-radius:16px;padding:16px 26px}
 .title h1{font-size:31px;font-weight:800;line-height:1.2}
 .title p{font-size:18px;opacity:.85;margin-top:4px}
-/* bo'lim */
+/* section */
 .sec{margin-top:16px;border:2px solid #e6ddd8;border-radius:16px;padding:20px 24px 22px}
 .sec>h2{display:flex;align-items:center;gap:14px;font-size:25px;margin-bottom:14px}
 .num{flex:none;width:42px;height:42px;border-radius:50%;color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;background:#dc2a44}
@@ -22,11 +22,11 @@ b{font-weight:700}
 .note{margin-top:12px;font-size:16.500px;color:#5c5f6a}
 .warn{margin-top:14px;background:#fff3df;border-radius:12px;padding:12px 18px;font-size:18px}
 ul{padding-left:22px}li{margin:4px 0}
-/* 1: nima + qachon foydali */
+/* 1: what + when it is useful */
 .split{display:grid;grid-template-columns:1.150fr 1fr;gap:20px;align-items:start}
 .side{background:#f5f1ee;border-radius:14px;padding:14px 18px;font-size:18px}
 .side b{display:block;margin-bottom:4px}
-/* 2: ekran maketi + raqamli izoh */
+/* 2: screen mock-up + numbered callouts */
 .mock{background:#faf8f6;border:3px solid #cfc6c0;border-radius:12px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:16px}
 .f label{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:5px}
 .f .inp{background:#fff;border:2px solid #cfc6c0;border-radius:7px;padding:6px 10px;min-height:36px}
@@ -35,7 +35,7 @@ ul{padding-left:22px}li{margin:4px 0}
 .m{flex:none;width:26px;height:26px;border-radius:50%;background:#dc2a44;color:#fff;font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .legend div{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;font-size:18px}
 .legend .m{width:32px;height:32px;font-size:17px;margin-top:1px}
-/* 3a: qadamlar chizig'i */
+/* 3a: steps line */
 .line{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-top:6px}
 .line.k3{grid-template-columns:repeat(3,1fr)}.line.k5{grid-template-columns:repeat(5,1fr)}
 .line:before{content:"";position:absolute;left:11%;right:6%;top:33px;height:5px;background:#dc2a44;border-radius:3px}
@@ -48,45 +48,45 @@ ul{padding-left:22px}li{margin:4px 0}
 .date{display:inline-block;margin-top:8px;background:#f5f1ee;border-radius:9px;padding:4px 12px;font-weight:800;font-size:18px}
 .st.end .date{background:#dff5e7;color:#14703b}.st.stop .date{background:#fdecec;color:#a51c1c}
 .st small{display:block;margin-top:6px;font-size:16px;color:#5c5f6a;line-height:1.35}
-/* 3b: rangli oraliqlar */
+/* 3b: coloured ranges */
 .bands{display:flex;gap:6px}
 .bd{flex:1;border-radius:10px;padding:10px 4px;text-align:center;font-weight:800;font-size:17px;line-height:1.3}
 .bd small{display:block;font-weight:600;font-size:14px}
 .r1{background:#c62828;color:#fff}.r2{background:#ef5350;color:#fff}.r3{background:#fb8c3c}.r4{background:#fbc02d}.r5{background:#ffe082}.r6{background:#fff3c4}
 .now{background:#1f2430;color:#fff}.g1{background:#a5d6a7}.g2{background:#43a047;color:#fff}
 .sides{display:flex;justify-content:space-between;margin-top:8px;font-weight:800;font-size:17px}
-/* 4: jadval */
+/* 4: table */
 table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{border:1.500px solid #d8cfc9;padding:6px 8px;text-align:right;white-space:nowrap}
 th{background:#f5f1ee;text-align:center}td:first-child,th:first-child{text-align:left}
 tr.sum td{background:#ebe5e0;font-weight:700}
 td.hi{background:#fff3c4;font-weight:800}
-/* hisob qutilari */
+/* calculation boxes */
 .calc{display:flex;align-items:stretch;gap:10px}
 .c{flex:1;border-radius:14px;padding:14px 8px;text-align:center;font-size:17px;line-height:1.3}
 .c b{display:block;font-size:28px;font-weight:800;margin:4px 0}
 .c1{background:#f5f1ee}.c2{background:#fdecec;color:#a51c1c}.c3{background:#fff3df;color:#8a5200}.c4{background:#dff5e7;color:#14703b;border:3px solid #1f9d55}
 .op{align-self:center;font-size:34px;font-weight:800;color:#1f2430}
-/* formula qutilari */
+/* formula boxes */
 .forms{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .fm{border-radius:14px;padding:14px 18px;text-align:center;font-size:17px;color:#5c5f6a}
 .fm b{display:block;font-size:22px;font-weight:800;margin-bottom:4px}
 .fb{background:#f5f1ee}.fb b{color:#dc2a44}.fr{background:#fdecec}.fr b{color:#d93636}.fg{background:#dff5e7}.fg b{color:#14703b}
-/* ikki holat */
+/* two cases */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .card{border-radius:16px;overflow:hidden;border:2px solid}
 .card h3{color:#fff;font-size:21px;padding:12px 20px}
 .card .in{padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
 .ic{flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.yani{margin:0 20px 18px;border-radius:12px;padding:11px 16px;font-size:18px;line-height:1.4}
-.yani b{display:block}
-.good{border-color:#1f9d55}.good h3{background:#1f9d55}.good .ic{background:#1f9d55}.good .yani{background:#dff5e7}.good .yani b{color:#14703b}
-.bad{border-color:#d93636}.bad h3{background:#1f2430}.bad .ic{background:#d93636}.bad .yani{background:#fdecec}.bad .yani b{color:#a51c1c}
-/* 6: maslahatlar */
+.thatis{margin:0 20px 18px;border-radius:12px;padding:11px 16px;font-size:18px;line-height:1.4}
+.thatis b{display:block}
+.good{border-color:#1f9d55}.good h3{background:#1f9d55}.good .ic{background:#1f9d55}.good .thatis{background:#dff5e7}.good .thatis b{color:#14703b}
+.bad{border-color:#d93636}.bad h3{background:#1f2430}.bad .ic{background:#d93636}.bad .thatis{background:#fdecec}.bad .thatis b{color:#a51c1c}
+/* 6: tips */
 .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tip{border:2px solid #e6ddd8;border-radius:12px;padding:12px 14px;font-size:17px}
 .tip b{display:block;font-size:19px;margin-bottom:3px}
-/* xulosa */
+/* summary */
 .sumbox{margin-top:16px;background:#fdeaed;border-radius:16px;padding:20px 24px;display:flex;gap:20px;align-items:center}
 .sumbox .l{flex:1;font-size:20px}
 .sumbox h2{font-size:27px;color:#1f2430;margin-bottom:4px}
@@ -94,51 +94,51 @@ td.hi{background:#fff3c4;font-weight:800}
 .foot{margin-top:12px;text-align:center;font-size:15px;color:#7a7d88}
 </style></head><body>
 <div class="head">
-  <div class="title"><h1>Tovarni qaytarish — qo'llanma</h1><p>Mijoz tovarni qachon qaytara oladi va pul qanday qaytariladi</p></div>
+  <div class="title"><h1>Returning goods — a guide</h1><p>When a customer can bring goods back and how the money is returned</p></div>
 </div>
 
 <div class="sec">
-  <h2><span class="num">1</span>Qoida nima?</h2>
+  <h2><span class="num">1</span>What is the rule?</h2>
   <div class="split">
-    <div>Mijoz tovarni <b>14 kun ichida</b> qaytara oladi, agar:
+    <div>A customer can return goods <b>within 14 days</b> if:
       <ul>
-        <li>tovar <span class="grn">ishlatilmagan</span> bo'lsa;</li>
-        <li>qutisi va <span class="grn">cheki</span> bo'lsa.</li>
+        <li>the goods are <span class="grn">unused</span>;</li>
+        <li>they have the box and the <span class="grn">receipt</span>.</li>
       </ul>
     </div>
-    <div class="side"><b>Qachon kerak bo'ladi?</b>• Mijoz tovarni olib kelganda.<br>• Kassada pul qaytarishdan oldin.</div>
+    <div class="side"><b>When is it needed?</b>• When a customer brings goods back.<br>• At the till, before giving money back.</div>
   </div>
 </div>
 
 <div class="sec">
-  <h2><span class="num n2">2</span>Misol: bitta qaytarishning yo'li</h2>
+  <h2><span class="num n2">2</span>Example: the path of one return</h2>
   <div class="line">
-    <div class="st"><div class="dot">1</div><b>Sotib oldi</b><span class="date">01.11.2026</span><small>Chek berildi</small></div>
-    <div class="st"><div class="dot">2</div><b>Olib keldi</b><span class="date">10.11.2026</span><small>9-kun, muddat ichida</small></div>
-    <div class="st"><div class="dot">3</div><b>Tekshirildi</b><span class="date">10.11.2026</span><small>Quti va chek bor</small></div>
-    <div class="st end"><div class="dot">✓</div><b>Pul qaytdi</b><span class="date">250 000 so'm</span><small>Kassadan, o'sha kuni</small></div>
+    <div class="st"><div class="dot">1</div><b>Bought</b><span class="date">01.11.2026</span><small>Receipt given</small></div>
+    <div class="st"><div class="dot">2</div><b>Brought back</b><span class="date">10.11.2026</span><small>Day 9, in time</small></div>
+    <div class="st"><div class="dot">3</div><b>Checked</b><span class="date">10.11.2026</span><small>Box and receipt present</small></div>
+    <div class="st end"><div class="dot">✓</div><b>Money back</b><span class="date">$25.00</span><small>From the till, same day</small></div>
   </div>
-  <div class="note">Sana va summa namuna uchun.</div>
+  <div class="note">Date and amount are examples.</div>
 </div>
 
 <div class="two">
   <div class="card good">
-    <h3>1. 14 kun ichida, cheki bor</h3>
-    <div class="in"><div class="ic">✓</div><div>Tovar qabul qilinadi, pul <span class="grn">to'liq qaytariladi</span>.</div></div>
-    <div class="yani"><b>Ya'ni:</b>Mijoz hech narsa yo'qotmaydi.</div>
+    <h3>1. Within 14 days, with receipt</h3>
+    <div class="in"><div class="ic">✓</div><div>The goods are taken back, the money is <span class="grn">returned in full</span>.</div></div>
+    <div class="thatis"><b>That is:</b>The customer loses nothing.</div>
   </div>
   <div class="card bad">
-    <h3>2. 14 kun o'tgan yoki ishlatilgan</h3>
-    <div class="in"><div class="ic">✕</div><div>Qaytarilmaydi. Mijozni <span class="red">ustaxonaga</span> yo'naltiramiz.</div></div>
-    <div class="yani"><b>Ya'ni:</b>Pul emas, ta'mir taklif qilinadi.</div>
+    <h3>2. After 14 days, or used</h3>
+    <div class="in"><div class="ic">✕</div><div>No return. We send the customer to the <span class="red">repair shop</span>.</div></div>
+    <div class="thatis"><b>That is:</b>A repair is offered, not money.</div>
   </div>
 </div>
 
 <div class="sumbox">
   <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#1f2430" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/></svg>
-  <div class="l"><h2>Xulosa:</h2>Avval sanani va chekni ko'ring, keyin tovarni.</div>
-  <div class="r"><div class="ic" style="background:#1f2430">!</div><div>Chek yo'q bo'lsa — rahbardan so'rang.</div></div>
+  <div class="l"><h2>Summary:</h2>Check the date and the receipt first, then the goods.</div>
+  <div class="r"><div class="ic" style="background:#1f2430">!</div><div>No receipt? Ask the manager.</div></div>
 </div>
 
-<div class="foot">15.11.2026 · Sana va summalar namuna uchun olingan</div>
+<div class="foot">15.11.2026 · Dates and amounts are examples</div>
 </body></html>

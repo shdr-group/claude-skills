@@ -1,30 +1,30 @@
-# Claude skills in Uzbek
+# Claude skills
 
-Three ready-made skills for [Claude Code](https://claude.com/claude-code). They explain complicated things **as pictures**: all text in the output is in Uzbek (Latin script), written for people who are not programmers.
+Three ready-made skills for [Claude Code](https://claude.com/claude-code). They explain complicated things **as pictures**, written for people who are not programmers.
 
-The skill instructions (`SKILL.md`) and templates are in Uzbek as well, because that is the language the skills produce. See [Adapting](#adapting) to switch them to another language.
+Each skill answers in the language you write in (English by default): ask in English and you get an English picture, ask in Uzbek, Spanish or any other language and the picture comes out in that language. The skills were originally written for Uzbek-speaking users; the instructions and templates are now in English.
 
 | Skill | What it does | Output |
 |---|---|---|
 | **dodo** | Answers a question the way you would explain it to a child: one sentence, a colourful hand-drawn-style diagram, a real-life example and three lines to remember | PNG image |
-| **qollanma** ("guide") | Turns a rule, a report, an app screen or a work procedure into an illustrated guide you can hand out to staff: numbered sections, a dated worked example, a "That is:" note, a summary | PNG image |
-| **ichki-tuzilish** ("internal structure") | Draws an interactive diagram of a system or process: boxes, connections, step-by-step mode, light / dark theme, PNG export | A single HTML file |
+| **illustrated-guide** | Turns a rule, a report, an app screen or a work procedure into an illustrated guide you can hand out to staff: numbered sections, a dated worked example, a "That is:" note, a summary | PNG image |
+| **system-diagram** | Draws an interactive diagram of a system or process: boxes, connections, step-by-step mode, light / dark theme, PNG export | A single HTML file |
 
 ## Examples
 
 ### dodo — "What is an exchange rate?"
 
-<img src="docs/dodo-namuna.png" width="600" alt="dodo example: the exchange rate explained as a hand-drawn picture">
+<img src="docs/dodo-example.png" width="600" alt="dodo example: the exchange rate explained as a hand-drawn picture">
 
-### qollanma — "Returning goods"
+### illustrated-guide — "Returning goods"
 
-<img src="docs/qollanma-namuna.png" width="600" alt="qollanma example: the rule for returning goods">
+<img src="docs/illustrated-guide-example.png" width="600" alt="illustrated-guide example: the rule for returning goods">
 
-### ichki-tuzilish — "The path of a shop order"
+### system-diagram — "The path of a shop order"
 
-<img src="docs/ichki-tuzilish-namuna.png" width="800" alt="ichki-tuzilish example: diagram of an order's path">
+<img src="docs/system-diagram-example.png" width="800" alt="system-diagram example: diagram of an order's path">
 
-All names, dates and amounts in the examples are made up. Their sources are in `skills/dodo/namunalar/`, `skills/qollanma/namunalar/` and `skills/ichki-tuzilish/namunalar/`.
+All names, dates and amounts in the examples are made up. Their sources are in `skills/dodo/examples/`, `skills/illustrated-guide/examples/` and `skills/system-diagram/examples/`.
 
 ## Installation
 
@@ -33,17 +33,17 @@ Claude Code reads skills from `~/.claude/skills/` (or from a project's `.claude/
 **Windows (PowerShell):**
 
 ```powershell
-git clone https://github.com/shdr-group/claude-skilllar.git
+git clone https://github.com/shdr-group/claude-skills.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse claude-skilllar\skills\* "$HOME\.claude\skills\"
+Copy-Item -Recurse claude-skills\skills\* "$HOME\.claude\skills\"
 ```
 
 **macOS / Linux:**
 
 ```bash
-git clone https://github.com/shdr-group/claude-skilllar.git
+git clone https://github.com/shdr-group/claude-skills.git
 mkdir -p ~/.claude/skills
-cp -r claude-skilllar/skills/* ~/.claude/skills/
+cp -r claude-skills/skills/* ~/.claude/skills/
 ```
 
 If you need only one, copy just that folder (for example `skills/dodo`). Restart Claude Code and the skills appear in the list.
@@ -52,7 +52,7 @@ So far the skills have been tested on Windows only.
 
 ## Requirements
 
-| | dodo | qollanma | ichki-tuzilish |
+| | dodo | illustrated-guide | system-diagram |
 |---|---|---|---|
 | Python 3.10+ | required | required | required |
 | Python package | `pillow` | `pillow` | `playwright` |
@@ -61,33 +61,35 @@ So far the skills have been tested on Windows only.
 
 ```bash
 pip install pillow playwright
-# If Google Chrome is not installed (needed for ichki-tuzilish only):
+# If Google Chrome is not installed (needed for system-diagram only):
 python -m playwright install chromium
 ```
 
-If the browser is not in a standard location, pass its path to `dodo` and `qollanma` in the `BRAUZER` environment variable:
+If the browser is not in a standard location, pass its path to `dodo` and `illustrated-guide` in the `BROWSER_PATH` environment variable:
 
 ```bash
-BRAUZER="/usr/bin/chromium" python skills/dodo/scripts/rasm.py page.html result.png
+BROWSER_PATH="/usr/bin/chromium" python skills/dodo/scripts/render.py page.html result.png
 ```
 
 ## How to use
 
-Just ask in plain words in Claude Code and the skill starts by itself. The skills are triggered by Uzbek requests, for example:
+Just ask in plain words in Claude Code and the skill starts by itself, for example:
 
-- **dodo:** «Marja nima, chizib tushuntir» ("What is margin? Explain with a drawing"), «API degani nima? bolaga tushuntirgandek» ("What does API mean? Explain like to a child").
-- **qollanma:** «Tovarni qaytarish qoidasini xodimlarga qo'llanma qilib ber» ("Make the goods-return rule into a guide for staff"), «Bu hisobot qanday o'qiladi — misol bilan tushuntir» ("How do I read this report? Explain with an example").
-- **ichki-tuzilish:** «Saytimiz qanday tuzilganini sxema qilib chiz» ("Draw a diagram of how our site is built"), «Buyurtma qayerdan qayerga borishini ko'rsat» ("Show where an order goes").
+- **dodo:** "What is margin? Explain it with a drawing", "What does API mean? Explain it like I'm five".
+- **illustrated-guide:** "Make the goods-return rule into a guide for staff", "How do I read this report? Explain with an example".
+- **system-diagram:** "Draw a diagram of how our site is built", "Show where an order goes".
 
-You can also call a skill by name: `/dodo`, `/qollanma`, `/ichki-tuzilish`.
+The same requests in another language work too, and the result comes out in that language.
 
-Images are saved to `chizmalar/` and diagrams to `sxemalar/` in the current folder by default; say so in your request if you want another place.
+You can also call a skill by name: `/dodo`, `/illustrated-guide`, `/system-diagram`.
+
+Images are saved to `drawings/` and diagrams to `diagrams/` in the current folder by default; say so in your request if you want another place.
 
 ## Adapting
 
-- **Colour.** `qollanma` uses a red accent: replace the red codes (`#dc2a44`, `#ee4a5d`, `#c8102e`, `#fdeaed`) in `skills/qollanma/assets/qolip.html` with your brand colour. For `ichki-tuzilish`, change the `--aksent` and `aksent` values in `skills/ichki-tuzilish/assets/shablon.html`. The `dodo` colours are in `:root` (`--blue`, `--red` …).
-- **Logo and company name.** In the `qollanma` template the logo block is commented out — uncomment it and replace `BREND` with your name. In an `ichki-tuzilish` diagram, add `"imzo": "Company name"` to the JSON and it appears in the footer and in the exported PNG.
-- **Language.** The instructions (`SKILL.md`) and the template texts are in Uzbek. To switch to another language, change the «Til» ("Language") section in `SKILL.md` and the button and heading texts in the templates. `ichki-tuzilish` treats Cyrillic letters as an error — if you need Cyrillic, remove the «Kirill harfi bor» check from the template.
+- **Colour.** `illustrated-guide` uses a red accent: replace the red codes (`#dc2a44`, `#ee4a5d`, `#c8102e`, `#fdeaed`) in `skills/illustrated-guide/assets/template.html` with your brand colour. For `system-diagram`, change the `--accent` and `accent` values in `skills/system-diagram/assets/template.html`. The `dodo` colours are in `:root` (`--blue`, `--red` …).
+- **Logo and company name.** In the `illustrated-guide` template the logo block is commented out — uncomment it and replace `BRAND` with your name. In a `system-diagram` diagram, add `"signature": "Company name"` to the JSON and it appears in the footer and in the exported PNG.
+- **Language.** The output follows the user's language automatically (see the "Language" section of each `SKILL.md`). The fixed buttons and legend of `system-diagram` are English by default; for another language the skill adds a `"labels"` object with translations to the JSON. To force one language always, change the "Language" section in each `SKILL.md`.
 - **Style.** The templates are deliberately kept uniform, so the reader sees the same layout every time. If you change the look, do it once, in the template itself.
 
 ## Third-party components
@@ -97,15 +99,15 @@ No third-party font, library or image is bundled in this repository. When opened
 - [Rough.js](https://github.com/rough-stuff/rough) 4.6.6 — MIT license (via the jsDelivr CDN);
 - the [Caveat](https://fonts.google.com/specimen/Caveat) and [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) fonts — SIL Open Font License 1.1 (via Google Fonts).
 
-Without internet the page still opens: shapes are drawn with straight lines and the font falls back to a handwriting-like system font. `qollanma` and `ichki-tuzilish` use system fonts only. The Python packages (`pillow` — HPND, `playwright` — Apache 2.0) are installed separately.
+Without internet the page still opens: shapes are drawn with straight lines and the font falls back to a handwriting-like system font. `illustrated-guide` and `system-diagram` use system fonts only. The Python packages (`pillow` — HPND, `playwright` — Apache 2.0) are installed separately.
 
 ## Contributing
 
 If you find a bug or have an improvement, open an issue or send a pull request. Please:
 
-- keep output texts in clean Uzbek Latin script (no Cyrillic mixed in);
+- keep each output in one language and one script (no mixed scripts);
 - when a template changes, rebuild the example and update the image in `docs/`;
-- when `ichki-tuzilish` changes, make sure `python skills/ichki-tuzilish/scripts/yasash.py skills/ichki-tuzilish/namunalar/buyurtma.json result.html` runs without warnings;
+- when `system-diagram` changes, make sure `python skills/system-diagram/scripts/build.py skills/system-diagram/examples/shop-order.json result.html` runs without warnings;
 - do not add real people's names, phone numbers, addresses or company data.
 
 ## License

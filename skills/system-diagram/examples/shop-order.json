@@ -1,0 +1,43 @@
+{
+ "title": "The path of a shop order",
+ "summary": "A customer orders on the website; if the payment goes through, the storekeeper packs it and a courier delivers it. If the payment fails, the order is cancelled.",
+ "date": "15.11.2026",
+ "file": "shop-order-path",
+ "signature": "Sample shop",
+ "nodes": [
+  {"id": "customer", "name": "Customer", "short": "phone or computer", "type": "person", "col": 0, "row": 1},
+  {"id": "site", "name": "Shop website", "short": "catalogue and cart", "type": "site", "col": 1, "row": 1, "details": ["The customer puts goods in the cart and enters an address", "The order gets a number"]},
+  {"id": "payment", "name": "Payment service", "short": "card payment", "type": "external", "col": 2, "row": 0, "details": ["Not ours: a bank or payment provider", "Card details never reach us"]},
+  {"id": "paid", "name": "Payment OK?", "short": "automatic check", "type": "decision", "col": 2, "row": 1},
+  {"id": "db", "name": "Orders database", "short": "every order is here", "type": "data", "col": 1, "row": 2, "details": ["A backup copy is made every night"]},
+  {"id": "cancel", "name": "Order cancelled", "short": "the customer is told", "type": "message", "col": 2, "row": 2},
+  {"id": "store", "name": "Storekeeper", "short": "packs the goods", "type": "person", "col": 3, "row": 1, "details": ["Sees the list on a screen", "Presses \"ready\" when packed"]},
+  {"id": "courier", "name": "Courier", "short": "takes it to the address", "type": "person", "col": 4, "row": 1},
+  {"id": "sms", "name": "Text message", "short": "\"your order has arrived\"", "type": "message", "col": 4, "row": 0}
+ ],
+ "groups": [
+  {"name": "Our shop", "members": ["site", "paid", "db", "cancel", "store"]}
+ ],
+ "links": [
+  {"from": "customer", "to": "site", "label": "order", "type": "main"},
+  {"from": "site", "to": "paid", "type": "main"},
+  {"from": "payment", "to": "paid", "label": "answer"},
+  {"from": "site", "to": "db", "label": "saves"},
+  {"from": "paid", "to": "store", "label": "yes", "type": "main"},
+  {"from": "paid", "to": "cancel", "label": "no", "type": "error"},
+  {"from": "store", "to": "courier", "label": "packed", "type": "main"},
+  {"from": "courier", "to": "sms", "label": "delivered"}
+ ],
+ "steps": [
+  {"text": "The customer picks goods on the website and places an order.", "nodes": ["customer", "site"]},
+  {"text": "The website saves the order and waits for the payment result.", "nodes": ["site", "db", "payment", "paid"]},
+  {"text": "If the payment fails, the order is cancelled and the customer is told.", "nodes": ["paid", "cancel"]},
+  {"text": "If the payment goes through, the storekeeper packs the goods.", "nodes": ["paid", "store"]},
+  {"text": "The courier delivers it and the customer gets a text message.", "nodes": ["store", "courier", "sms"]}
+ ],
+ "cards": [
+  {"title": "Money", "color": "green", "lines": ["Goods do not leave the store until the payment goes through", "Card details stay with the payment service"]},
+  {"title": "If something fails", "color": "yellow", "lines": ["A cancelled order stays in the database", "The customer can order again"]},
+  {"title": "Not shown", "color": "gray", "lines": ["Returns and exchanges", "Collecting from the shop"]}
+ ]
+}
